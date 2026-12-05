@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editando.ai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: criador para criador, direto, empolgado sem exagero
+   IDEA: a própria tela de um editor de vídeo noturno; o vídeo editado é a estrela
+   PICTURE: o vídeo de demonstração real, grande, num "monitor" com brilho violeta
+   COLOUR and TYPE: noite #0e0b1a, violeta da marca #7b4dff, amarelo da legenda #ffd21f; Plus Jakarta Sans
+   LAYOUT: hero com vídeo, 3 passos, bloco Claude, estilos, recursos, planos, perguntas, CTA */
+:root{color-scheme:dark;--bg:#0e0b1a;--bg2:#161228;--card:#1d1834;--line:#2d2650;--ink:#f3f0ff;--mute:#b4abd6;--vio:#7b4dff;--vio2:#a98bff;--yel:#ffd21f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.4vw,46px);font-weight:800}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:14px;background:var(--yel);color:#17120a;font-weight:800;font-size:17px;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid var(--vio2);outline-offset:3px}
+.lead{color:var(--mute);font-size:18px;max-width:60ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px max(5vw,18px)}
+.logo{font-weight:800;font-size:22px}.logo span{color:var(--vio2)}
+.top a.s{font-weight:700;font-size:15px;text-decoration:none;color:var(--mute)}
+.hero{padding-top:20px;background:radial-gradient(ellipse 70% 60% at 75% 40%,#2b1a6b 0%,transparent 70%)}
+.hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,64px);align-items:center}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#2a2150;border:1px solid #43378a;color:#e6deff;border-radius:99px;padding:7px 14px;font-size:14px;font-weight:700;margin-bottom:20px}
+.chip i{width:8px;height:8px;border-radius:50%;background:#e8875b;display:block}
+.hero h1{font-size:clamp(36px,5.6vw,60px);font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--yel)}
+.hero .lead{margin:18px 0 28px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;color:var(--mute);font-size:14px}
+.trust b{color:var(--ink)}
+.screen{position:relative;border-radius:20px;padding:10px;background:linear-gradient(160deg,#3a2b85,#1b1538);box-shadow:0 30px 80px -20px #7b4dff88}
+.screen video{display:block;width:100%;border-radius:12px;background:#000;aspect-ratio:1280/696}
+.screen .tag{position:absolute;left:18px;bottom:-16px;background:var(--yel);color:#17120a;font-weight:800;font-size:14px;padding:8px 14px;border-radius:10px}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.screen{order:-1}}
+</style>
+<header class="top"><div class="logo">Editando<span>.ai</span></div><a class="s" href="#planos">Ver planos</a></header>
+<section class="band hero">
+  <div class="wrap hgrid">
+    <div>
+      <div class="chip"><i></i>Funciona com o Claude</div>
+      <h1>Seu vídeo sai <em>editado sozinho</em>: legenda, cortes e efeitos em minutos</h1>
+      <p class="lead">O Editando.ai é um programa para Windows que pega o seu vídeo cru e devolve pronto para Reels, TikTok e Shorts. Você escolhe o estilo e clica em gerar.</p>
+      <a class="btn" href="#planos">Quero editar meus vídeos</a>
+      <div class="trust"><span><b>7 dias</b> de garantia</span><span>A partir de <b>R$ 16,67/mês</b></span><span>Roda no <b>seu PC</b></span></div>
+    </div>
+    <div class="screen">
+      <video src="demo.mp4" poster="poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Demonstração do Editando.ai editando um vídeo"></video>
+      <span class="tag">▶ Demonstração real do app</span>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{background:var(--bg2)}
+.sgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.list{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:18px}
+.list li{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start}
+.num{width:48px;height:48px;border-radius:14px;background:var(--vio);display:grid;place-items:center;font-weight:800;font-size:20px}
+.list b{display:block;font-size:19px}
+.list span{color:var(--mute)}
+.shot{border-radius:16px;border:1px solid var(--line);width:100%;height:auto;display:block;box-shadow:0 24px 60px -24px #000}
+@media(max-width:860px){.sgrid{grid-template-columns:1fr}}
+</style>
+<section class="band steps">
+  <div class="wrap sgrid">
+    <div>
+      <h2>Três cliques e acabou</h2>
+      <ol class="list">
+        <li><div class="num">1</div><div><b>Escolha o estilo</b><span>Viral, Cinematográfico, Podcast, Publicitário ou Clean.</span></div></li>
+        <li><div class="num">2</div><div><b>Arraste o seu vídeo</b><span>MP4, MOV, MKV, AVI ou WEBM, direto do celular ou da câmera.</span></div></li>
+        <li><div class="num">3</div><div><b>Clique em Gerar vídeo</b><span>O app tira as pausas, coloca legenda animada, zoom, efeitos sonoros e melhora o áudio.</span></div></li>
+      </ol>
+    </div>
+    <img class="shot" src="app-editor.jpg" alt="Tela do editor do Editando.ai com o vídeo carregado e os recursos de edição marcados" width="1286" height="854" loading="lazy">
+  </div>
+</section>
+
+<style>
+.claude{background:#e8875b;color:#1c0f08}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.claude .lead{color:#3d1f10;margin-top:16px}
+.claude .k{display:inline-block;font-weight:800;font-size:14px;background:#1c0f08;color:#ffd9c4;padding:6px 12px;border-radius:8px;margin-bottom:18px}
+.pts{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px;font-weight:700}
+.pts li::before{content:"✓";display:inline-block;width:26px;color:#1c0f08}
+.chat{background:#faf6f2;border-radius:22px;padding:22px;display:grid;gap:12px;box-shadow:0 30px 60px -28px #5a2a10}
+.msg{max-width:88%;padding:13px 16px;border-radius:16px;font-size:16px;line-height:1.45}
+.me{justify-self:end;background:#1c0f08;color:#fff;border-bottom-right-radius:4px}
+.cl{background:#fff;border:1px solid #ecdcd0;color:#2b1a10;border-bottom-left-radius:4px}
+.cl small{display:block;font-weight:800;color:#c2552a;font-size:13px;margin-bottom:4px}
+.file{display:flex;gap:10px;align-items:center;margin-top:8px;background:#f6ece5;border-radius:10px;padding:9px 12px;font-weight:700;font-size:14px}
+.file i{width:30px;height:38px;border-radius:5px;background:var(--vio);display:block;flex:none}
+.cap{font-size:13px;color:#5b3a28;text-align:center}
+@media(max-width:860px){.cgrid{grid-template-columns:1fr}}
+</style>
+<section class="band claude" id="claude">
+  <div class="wrap cgrid">
+    <div>
+      <span class="k">Só o Editando.ai faz isso</span>
+      <h2>Fale com o Claude. Ele edita o vídeo por você.</h2>
+      <p class="lead">O Editando.ai se conecta à sua conta do Claude com um clique, nas Configurações do app. A partir daí você só escreve o que quer, do jeito que falaria com um editor, e o Claude usa as ferramentas do app para montar o vídeo. O arquivo pronto aparece no seu computador.</p>
+      <ul class="pts">
+        <li>Pede cortes, legenda, efeitos e cor por mensagem</li>
+        <li>Pede várias versões: 15 s, 30 s, melhores momentos</li>
+        <li>Usa a sua própria conta do Claude</li>
+      </ul>
+    </div>
+    <div>
+      <div class="chat" role="img" aria-label="Exemplo de conversa com o Claude editando um vídeo">
+        <div class="msg me">Edita o vídeo cru da minha área de trabalho no estilo viral, com legenda amarela e efeitos sonoros. Faz uma versão de 30 segundos também.</div>
+        <div class="msg cl"><small>Claude</small>Pronto! Tirei as pausas, coloquei legenda palavra por palavra, zoom nos momentos fortes e efeitos sonoros. Fiz as duas versões:
+          <div class="file"><i></i>video_viral.mp4</div>
+          <div class="file"><i></i>video_viral_30s.mp4</div>
+        </div>
+      </div>
+      <p class="cap">Exemplo de pedido. O conector do Claude é opcional: o app também edita sozinho.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.styles .wrap>p{margin-top:14px}
+.sty{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:32px 0}
+.st{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.st b{display:block;font-size:18px;margin-bottom:6px}
+.st span{color:var(--mute);font-size:14px;display:block}
+.st em{display:block;font-style:normal;font-size:13px;font-weight:700;margin-top:10px}
+@media(max-width:960px){.sty{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.sty{grid-template-columns:1fr}}
+</style>
+<section class="band styles">
+  <div class="wrap">
+    <h2>Um editor diferente para cada tipo de vídeo</h2>
+    <p class="lead">Cada estilo tem o próprio jeito de cortar, legendar e colocar efeito.</p>
+    <div class="sty">
+      <div class="st"><b>Viral</b><span>Legenda palavra por palavra, cortes secos, zoom e efeitos sonoros.</span><em style="color:#ffb547">Cortes · Zoom · SFX</em></div>
+      <div class="st"><b>Cinematográfico</b><span>Legenda discreta, ritmo natural e cor de cinema.</span><em style="color:#7fb0ff">Barras · Cor · Calmo</em></div>
+      <div class="st"><b>Podcast</b><span>Legenda em caixa, ótima para conversas.</span><em style="color:#5ee0a0">Voz limpa · Caixa</em></div>
+      <div class="st"><b>Publicitário</b><span>Legenda de impacto na cor da marca, título e chamada final.</span><em style="color:#ff6fae">Título · CTA · Logo</em></div>
+      <div class="st"><b>Clean</b><span>Legenda branca limpa, sem enfeites e sem pressa.</span><em style="color:var(--mute)">Simples · Discreto</em></div>
+    </div>
+    <img class="shot" src="app-estilos.jpg" alt="Tela inicial do Editando.ai com os cinco estilos de edição" width="1286" height="853" loading="lazy">
+  </div>
+</section>
+
+<style>
+.feat{background:var(--bg2)}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:32px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.f b{display:block;font-size:17px;margin-bottom:4px}
+.f span{color:var(--mute);font-size:15px}
+@media(max-width:860px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.fgrid{grid-template-columns:1fr}}
+</style>
+<section class="band feat">
+  <div class="wrap">
+    <h2>Tudo o que vem na assinatura</h2>
+    <div class="fgrid">
+      <div class="f"><b>Legendas animadas</b><span>Sincronizadas palavra por palavra, no estilo que você escolher.</span></div>
+      <div class="f"><b>Remove as pausas</b><span>Corta os silêncios e deixa o vídeo com ritmo.</span></div>
+      <div class="f"><b>Zoom e movimento</b><span>Dá dinâmica nos momentos fortes da fala.</span></div>
+      <div class="f"><b>Efeitos sonoros</b><span>Whoosh e transições nos lugares certos.</span></div>
+      <div class="f"><b>Áudio melhorado</b><span>Voz mais limpa sem você mexer em nada.</span></div>
+      <div class="f"><b>Gráficos animados</b><span>Elementos na tela para prender a atenção.</span></div>
+      <div class="f"><b>Assistente de IA</b><span>Escreva o que quer: melhores momentos, versão de 15 ou 30 segundos.</span></div>
+      <div class="f"><b>Tudo no seu PC</b><span>O vídeo não sobe para nenhum site. É editado no seu computador.</span></div>
+      <div class="f"><b>Atualizações e suporte</b><span>Novidades toda semana, aulas de instalação e suporte no WhatsApp.</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.plans h2,.plans>.wrap>p{text-align:center}
+.plans .lead{margin:14px auto 0}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:820px;margin:36px auto 0}
+.p{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.p.best{border:2px solid var(--yel);background:#231c3f;position:relative}
+.p.best .rib{position:absolute;top:-14px;left:24px;background:var(--yel);color:#17120a;font-weight:800;font-size:13px;padding:5px 12px;border-radius:8px}
+.p h3{font-size:20px}
+.price{font-size:clamp(36px,5vw,46px);font-weight:800;white-space:nowrap}
+.price small{font-size:17px;color:var(--mute);font-weight:700}
+.p .sub{color:var(--mute);font-size:15px}
+.p .btn{margin-top:auto;width:100%}
+.p.alt .btn{background:transparent;color:var(--ink);border:2px solid var(--vio2)}
+.guar{display:flex;gap:16px;align-items:center;max-width:820px;margin:22px auto 0;background:#15291f;border:1px solid #275a3d;border-radius:16px;padding:18px 20px}
+.guar b{font-size:30px;color:#5ee0a0;white-space:nowrap}
+.guar span{color:#cfeedd;font-size:15px}
+@media(max-width:700px){.pgrid{grid-template-columns:1fr}}
+</style>
+<section class="band plans" id="planos">
+  <div class="wrap">
+    <h2>Escolha o seu plano</h2>
+    <p class="lead">Menos que um lanche por mês para nunca mais legendar vídeo na mão.</p>
+    <div class="pgrid">
+      <div class="p best">
+        <span class="rib">Melhor custo · economize R$ 38,80</span>
+        <h3>Plano Anual</h3>
+        <div class="price">R$ 200,00<small> /ano</small></div>
+        <p class="sub">Sai por R$ 16,67 por mês. Pix, boleto ou cartão em até 12x pela Hotmart.</p>
+        <a class="btn" href="https://pay.hotmart.com/L108709970U?off=ib4q415h">Assinar o anual</a>
+      </div>
+      <div class="p alt">
+        <h3>Plano Mensal</h3>
+        <div class="price">R$ 19,90<small> /mês</small></div>
+        <p class="sub">Cancele quando quiser e use até o fim do mês pago.</p>
+        <a class="btn" href="https://go.hotmart.com/L108709970U?off=8kvos6ja">Assinar o mensal</a>
+      </div>
+    </div>
+    <div class="guar"><b>7 dias</b><span>de garantia. Se não gostar, pede o reembolso pela Hotmart e recebe o dinheiro de volta.</span></div>
+  </div>
+</section>
+
+<style>
+.faq{background:var(--bg2)}
+.faq .wrap{max-width:820px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center}
+summary::after{content:"+";font-size:26px;color:var(--vio2);flex:none}
+details[open] summary::after{content:"−"}
+details p{color:var(--mute);margin-top:8px}
+</style>
+<section class="band faq">
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <div style="margin-top:20px">
+      <details><summary>Funciona no Mac ou no celular?</summary><p>Não. O Editando.ai é um programa para Windows 10 e 11. Você grava no celular e edita no PC.</p></details>
+      <details><summary>Preciso de um PC muito forte?</summary><p>Não precisa de PC gamer, mas precisa de espaço livre em disco: as IAs do app rodam no seu próprio computador. Em PC mais simples, a edição só demora um pouco mais.</p></details>
+      <details><summary>Como eu recebo o app depois de comprar?</summary><p>Na hora, pela área de membros da Hotmart: lá tem o instalador e a aula de instalação. Você entra no app com o mesmo e-mail da compra.</p></details>
+      <details><summary>Preciso ter o Claude para usar?</summary><p>Não. O app edita sozinho. O Claude é um extra: se você tiver uma conta, conecta com um clique e passa a pedir as edições por mensagem.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia pela Hotmart. Na assinatura, pode cancelar quando quiser.</p></details>
+      <details><summary>Tem suporte?</summary><p>Tem, pelo WhatsApp e por e-mail (editando.ai.00@gmail.com).</p></details>
+    </div>
+  </div>
+</section>
+
+<style>
+.end{text-align:center;background:radial-gradient(ellipse 60% 80% at 50% 100%,#2b1a6b 0%,transparent 70%)}
+.end .lead{margin:16px auto 28px}
+.end .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.wa{background:transparent;color:var(--ink);border:2px solid #3b3366}
+.foot{text-align:center;color:var(--mute);font-size:14px;padding:28px 18px 40px}
+</style>
+<section class="band end">
+  <div class="wrap">
+    <h2>Pare de perder horas legendando vídeo</h2>
+    <p class="lead">Grave, arraste para o Editando.ai e poste.</p>
+    <div class="row">
+      <a class="btn" href="#planos">Escolher meu plano</a>
+      <a class="btn wa" href="https://wa.me/5561993985303">Tirar dúvida no WhatsApp</a>
+    </div>
+  </div>
+</section>
+<footer class="foot">Editando.ai · Suporte: editando.ai.00@gmail.com · WhatsApp (61) 99398-5303</footer>
+</body>
+</html>
