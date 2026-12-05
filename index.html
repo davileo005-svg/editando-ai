@@ -60,7 +60,7 @@ a{color:inherit}
       <div class="trust"><span><b>7 dias</b> de garantia</span><span>A partir de <b>R$ 16,67/mês</b></span><span>Roda no <b>seu PC</b></span></div>
     </div>
     <div class="screen">
-      <video src="demo.mp4" poster="poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Demonstração do Editando.ai editando um vídeo"></video>
+      <video src="demo.mp4?v=2" poster="poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Demonstração do Editando.ai editando um vídeo"></video>
       <span class="tag">▶ Demonstração real do app</span>
     </div>
   </div>
@@ -266,5 +266,6 @@ details p{color:var(--mute);margin-top:8px}
   </div>
 </section>
 <footer class="foot">Editando.ai · Suporte: editando.ai.00@gmail.com · WhatsApp (61) 99398-5303</footer>
+<script>document.querySelectorAll("video").forEach(function(v){v.muted=true;v.addEventListener("volumechange",function(){if(!v.muted)v.muted=true;});});</script>
 </body>
 </html>
