@@ -49,7 +49,7 @@ a{color:inherit}
 .screen video{display:block;width:100%;border-radius:12px;background:#000;aspect-ratio:1280/696}
 .screen .tag{position:absolute;left:18px;bottom:-16px;background:var(--yel);color:#17120a;font-weight:800;font-size:14px;padding:8px 14px;border-radius:10px}
 .stage{position:relative;padding:0 0 40px 0}
-.stage .screen{margin-right:clamp(40px,7vw,86px)}
+.stage .screen{margin-right:0}
 .mini{position:absolute;right:0;bottom:0;width:clamp(118px,15vw,170px);border-radius:28px;padding:6px;background:#0b0915;border:2px solid #3a2f6e;box-shadow:0 30px 60px -18px #000,0 0 0 1px #000}
 .mini video{display:block;width:100%;aspect-ratio:540/988;border-radius:22px;background:#000;object-fit:cover}
 .mini .lbl{position:absolute;top:-14px;right:10px;background:#e8875b;color:#1c0f08;font-weight:800;font-size:12px;padding:5px 10px;border-radius:8px;white-space:nowrap}
@@ -71,10 +71,6 @@ a{color:inherit}
         <video src="demo.mp4?v=2" poster="poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Demonstração do Editando.ai editando um vídeo no computador"></video>
         <span class="tag">▶ Demonstração real do app</span>
       </div>
-      <a class="mini" href="#celular" aria-label="Ver a versão para celular">
-        <span class="lbl">App Android</span>
-        <video src="celular.mp4?v=1" poster="celular-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-      </a>
     </div>
   </div>
 </section>
@@ -95,16 +91,12 @@ a{color:inherit}
 .duo span{color:var(--mute);font-size:14px}
 .cel .row{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:28px}
 .cel .row small{color:var(--mute);font-size:14px}
+.celgrid{grid-template-columns:1fr;max-width:860px}
 @media(max-width:860px){.celgrid{grid-template-columns:1fr}.phone .tag{left:-6px}.phone .tag2{right:-6px}}
 @media(max-width:420px){.duo{grid-template-columns:1fr}}
 </style>
 <section class="band cel" id="celular">
   <div class="wrap celgrid">
-    <div class="phone">
-      <video src="celular.mp4?v=1" poster="celular-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Gravação de tela do Editando.ai funcionando no celular"></video>
-      <span class="tag">App para Android</span>
-      <span class="tag2">Edita no próprio celular</span>
-    </div>
     <div>
       <span class="novo-k">Novidade</span>
       <h2>Não tem computador? <em>Agora não precisa.</em></h2>
