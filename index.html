@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Editando.ai edita seus vídeos sozinho: legendas animadas, cortes, zoom e efeitos sonoros. No PC com Windows e agora também no celular Android.">
+<meta name="description" content="Editando.ai edita seus vídeos sozinho: legendas animadas, cortes, zoom e efeitos sonoros. No PC e agora também no app para Android.">
 <title>Editando.ai</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
@@ -49,9 +49,9 @@ a{color:inherit}
 .screen video{display:block;width:100%;border-radius:12px;background:#000;aspect-ratio:1280/696}
 .screen .tag{position:absolute;left:18px;bottom:-16px;background:var(--yel);color:#17120a;font-weight:800;font-size:14px;padding:8px 14px;border-radius:10px}
 .stage{position:relative;padding:0 0 40px 0}
-.stage .screen{margin-right:0}
-.mini{position:absolute;right:0;bottom:0;width:clamp(118px,15vw,170px);border-radius:28px;padding:6px;background:#0b0915;border:2px solid #3a2f6e;box-shadow:0 30px 60px -18px #000,0 0 0 1px #000}
-.mini video{display:block;width:100%;aspect-ratio:540/988;border-radius:22px;background:#000;object-fit:cover}
+.stage .screen{margin-right:clamp(40px,7vw,86px)}
+.mini{position:absolute;right:0;bottom:0;width:clamp(118px,15vw,170px);filter:drop-shadow(0 30px 40px #000)}
+.mini video{display:block;width:100%;aspect-ratio:800/1712;border-radius:24px;background:#000;object-fit:cover}
 .mini .lbl{position:absolute;top:-14px;right:10px;background:#e8875b;color:#1c0f08;font-weight:800;font-size:12px;padding:5px 10px;border-radius:8px;white-space:nowrap}
 .chip.novo{background:#3a2412;border-color:#8a4a24;color:#ffd9c4}
 @media(max-width:860px){.hgrid{grid-template-columns:1fr}.stage{order:-1;padding:0}.stage .screen{margin-right:0}.mini{display:none}}
@@ -60,9 +60,9 @@ a{color:inherit}
 <section class="band hero">
   <div class="wrap hgrid">
     <div>
-      <a class="chip novo" href="#celular" style="text-decoration:none"><i></i>Novo: app para Android →</a>
+      <a class="chip novo" href="#android" style="text-decoration:none"><i></i>Novo: app para Android →</a>
       <h1>Seu vídeo sai <em>editado sozinho</em>: legenda, cortes e efeitos em minutos</h1>
-      <p class="lead">Grave, envie e poste. O Editando.ai pega o seu vídeo cru e devolve pronto para Reels, TikTok e Shorts, no computador ou direto do celular Android.</p>
+      <p class="lead">Grave, envie e poste. O Editando.ai pega o seu vídeo cru e devolve pronto para Reels, TikTok e Shorts, no computador ou direto do seu Android.</p>
       <a class="btn" href="#planos">Quero editar meus vídeos</a>
       <div class="trust"><span><b>7 dias</b> de garantia</span><span>A partir de <b>R$ 16,67/mês</b></span><span><b>PC + Android</b> na mesma assinatura</span></div>
     </div>
@@ -71,46 +71,54 @@ a{color:inherit}
         <video src="demo.mp4?v=2" poster="poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Demonstração do Editando.ai editando um vídeo no computador"></video>
         <span class="tag">▶ Demonstração real do app</span>
       </div>
+      <a class="mini" href="#android" aria-label="Ver o app para Android">
+        <span class="lbl">App Android</span>
+        <video src="android.mp4?v=1" poster="android-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+      </a>
     </div>
   </div>
 </section>
 
 <style>
-.cel{background:linear-gradient(180deg,var(--bg) 0%,#1a1236 100%);overflow:hidden}
-.celgrid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,6vw,80px);align-items:center}
-.phone{position:relative;justify-self:center;width:min(330px,78vw);border-radius:52px;padding:11px;background:#0b0915;border:2px solid #3a2f6e;box-shadow:0 40px 90px -24px #7b4dff99,0 0 0 1px #000}
-.phone video{display:block;width:100%;aspect-ratio:540/988;border-radius:42px;background:#000;object-fit:cover}
-.phone .tag{position:absolute;left:-14px;top:46px;background:var(--yel);color:#17120a;font-weight:800;font-size:14px;padding:8px 14px;border-radius:10px;transform:rotate(-4deg)}
-.phone .tag2{position:absolute;right:-18px;bottom:70px;background:#e8875b;color:#1c0f08;font-weight:800;font-size:14px;padding:8px 14px;border-radius:10px;transform:rotate(3deg)}
-.novo-k{display:inline-block;font-weight:800;font-size:14px;background:#e8875b;color:#1c0f08;padding:6px 12px;border-radius:8px;margin-bottom:18px}
-.cel h2 em{font-style:normal;color:var(--yel)}
-.cel .lead{margin-top:16px}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
-.duo div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.duo b{display:block;font-size:16px;margin-bottom:2px}
-.duo span{color:var(--mute);font-size:14px}
-.cel .row{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:28px}
-.cel .row small{color:var(--mute);font-size:14px}
-.celgrid{grid-template-columns:1fr;max-width:860px}
-@media(max-width:860px){.celgrid{grid-template-columns:1fr}.phone .tag{left:-6px}.phone .tag2{right:-6px}}
-@media(max-width:420px){.duo{grid-template-columns:1fr}}
+.apk{background:#120e22;border-top:1px solid var(--line);overflow:hidden}
+.apkgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,80px);align-items:center}
+.apk-k{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;background:#163b28;color:#8ff0bd;border:1px solid #2b6b49;padding:6px 12px;border-radius:8px;margin-bottom:18px}
+.apk-k i{width:8px;height:8px;border-radius:50%;background:#5ee0a0;display:block}
+.apk h2 em{font-style:normal;color:#5ee0a0}
+.apk .lead{margin-top:16px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;padding:0;list-style:none}
+.tools li{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14px;font-weight:700;color:#e6deff}
+.apk .duo{margin-top:22px}
+.apkvid{position:relative;justify-self:center;width:min(320px,74vw)}
+.apkvid video{display:block;width:100%;height:auto;aspect-ratio:800/1712;border-radius:44px;background:#000;filter:drop-shadow(0 40px 60px #5ee0a033)}
+.apkvid .tag{position:absolute;left:-26px;bottom:120px;background:#5ee0a0;color:#0c2418;font-weight:800;font-size:14px;padding:8px 14px;border-radius:10px;transform:rotate(3deg)}
+.apk .row{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:28px}
+.apk .row small{color:var(--mute);font-size:14px}
+@media(max-width:860px){.apkgrid{grid-template-columns:1fr}.apkvid{order:-1}.apkvid .tag{left:-8px}}
 </style>
-<section class="band cel" id="celular">
-  <div class="wrap celgrid">
+<section class="band apk" id="android">
+  <div class="wrap apkgrid">
     <div>
-      <span class="novo-k">Novidade</span>
-      <h2>Não tem computador? <em>Agora não precisa.</em></h2>
-      <p class="lead">O Editando.ai ganhou um app para Android. Você instala pelo link da área de membros, entra com o e-mail da compra, escolhe o vídeo da galeria e recebe ele editado, pronto para postar. Tudo é feito no próprio celular: sem limite de vídeos e sem o seu vídeo ir para servidor nenhum.</p>
+      <span class="apk-k"><i></i>App para Android</span>
+      <h2>O Editando.ai inteiro, <em>instalado no seu celular</em></h2>
+      <p class="lead">Baixe o app para Android, entre com o e-mail da compra e edite direto pelo celular: escolha o vídeo da galeria, escolha o estilo e exporte pronto para postar.</p>
+      <ul class="tools" aria-label="Ferramentas do app Android">
+        <li>Legendas</li><li>Cortes</li><li>Títulos</li><li>Gráficos animados</li><li>Efeitos sonoros</li><li>Música</li><li>Áudio</li><li>Cor</li><li>Zoom</li><li>Velocidade</li><li>Formato</li><li>Marca d'água</li>
+      </ul>
       <div class="duo">
-        <div><b>Android 7 ou mais novo</b><span>Ainda não tem versão para iPhone.</span></div>
-        <div><b>Os mesmos 5 estilos</b><span>Viral, Cinematográfico, Podcast, Publicitário e Clean.</span></div>
-        <div><b>Música e efeitos sonoros</b><span>Trilhas liberadas para usar, whoosh e transições.</span></div>
-        <div><b>Baixa e posta</b><span>Salva na galeria ou compartilha direto no Reels e TikTok.</span></div>
+        <div><b>Estilos prontos</b><span>Viral, Cinematográfico, Podcast e mais, com um toque.</span></div>
+        <div><b>Música sem direitos autorais</b><span>Trilhas livres, escolhidas pelo clima do vídeo.</span></div>
+        <div><b>Cor automática</b><span>Arruma brilho, contraste e vídeo de iPhone (HDR).</span></div>
+        <div><b>Qualquer formato</b><span>9:16 para Reels e TikTok, 1:1 para o feed ou 4:5.</span></div>
       </div>
       <div class="row">
-        <a class="btn" href="#planos">Quero no meu Android</a>
-        <small>Já vem na assinatura, junto com o app de PC.</small>
+        <a class="btn" href="#planos">Quero o app no meu Android</a>
+        <small>O APK fica na área de membros, junto com o app de PC.</small>
       </div>
+    </div>
+    <div class="apkvid">
+      <video src="android.mp4?v=1" poster="android-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Gravação de tela do app Editando.ai para Android"></video>
+      <span class="tag">Tela real do app</span>
     </div>
   </div>
 </section>
@@ -132,7 +140,7 @@ a{color:inherit}
       <h2>Três cliques e acabou</h2>
       <ol class="list">
         <li><div class="num">1</div><div><b>Escolha o estilo</b><span>Viral, Cinematográfico, Podcast, Publicitário ou Clean.</span></div></li>
-        <li><div class="num">2</div><div><b>Envie o seu vídeo</b><span>Arraste no PC ou escolha da galeria do celular. MP4, MOV, MKV, AVI ou WEBM.</span></div></li>
+        <li><div class="num">2</div><div><b>Envie o seu vídeo</b><span>Arraste no PC ou escolha da galeria do Android. MP4, MOV, MKV, AVI ou WEBM.</span></div></li>
         <li><div class="num">3</div><div><b>Toque em Gerar vídeo</b><span>O app tira as pausas, coloca legenda animada, zoom, efeitos sonoros e melhora o áudio.</span></div></li>
       </ol>
     </div>
@@ -226,8 +234,8 @@ a{color:inherit}
       <div class="f"><b>Efeitos sonoros</b><span>Whoosh e transições nos lugares certos.</span></div>
       <div class="f"><b>Áudio melhorado</b><span>Voz mais limpa sem você mexer em nada.</span></div>
       <div class="f"><b>Gráficos animados</b><span>Elementos na tela para prender a atenção.</span></div>
-      <div class="f"><b>Assistente de IA</b><span>No app de PC, escreva o que quer: melhores momentos, versão de 15 ou 30 segundos.</span></div>
-      <div class="f"><b>No PC ou no Android</b><span>No app de Windows e no app de Android, tudo é editado no seu próprio aparelho, sem limite de vídeos.</span></div>
+      <div class="f"><b>Assistente de IA</b><span>Escreva o que quer: melhores momentos, versão de 15 ou 30 segundos.</span></div>
+      <div class="f"><b>No PC ou no Android</b><span>App para Windows e app para celular Android, os dois na mesma assinatura.</span></div>
       <div class="f"><b>Atualizações e suporte</b><span>Novidades toda semana, aulas de instalação e suporte no WhatsApp.</span></div>
     </div>
   </div>
@@ -257,7 +265,7 @@ a{color:inherit}
 <section class="band plans" id="planos">
   <div class="wrap">
     <h2>Escolha o seu plano</h2>
-    <p class="lead">Menos que um lanche por mês para nunca mais legendar vídeo na mão. Os dois planos têm tudo: app de PC e app de Android.</p>
+    <p class="lead">Menos que um lanche por mês para nunca mais legendar vídeo na mão. Os dois planos têm tudo: app de PC e app para Android.</p>
     <div class="pgrid">
       <div class="p best">
         <span class="rib">Melhor custo · economize R$ 38,80</span>
@@ -266,7 +274,7 @@ a{color:inherit}
         <p class="sub">Sai por R$ 16,67 por mês. Pix, boleto ou cartão em até 12x pela Hotmart.</p>
         <ul class="inc">
           <li>App para Windows, sem limite de vídeos</li>
-          <li>App para Android, sem limite de vídeos</li>
+          <li>App para celular Android (APK)</li>
           <li>5 estilos e Assistente de IA</li>
           <li>Conexão com o Claude</li>
           <li>Atualizações e suporte no WhatsApp</li>
@@ -279,7 +287,7 @@ a{color:inherit}
         <p class="sub">Cancele quando quiser e use até o fim do mês pago.</p>
         <ul class="inc">
           <li>App para Windows, sem limite de vídeos</li>
-          <li>App para Android, sem limite de vídeos</li>
+          <li>App para celular Android (APK)</li>
           <li>5 estilos e Assistente de IA</li>
           <li>Conexão com o Claude</li>
           <li>Atualizações e suporte no WhatsApp</li>
@@ -288,47 +296,6 @@ a{color:inherit}
       </div>
     </div>
     <div class="guar"><b>7 dias</b><span>de garantia. Se não gostar, pede o reembolso pela Hotmart e recebe o dinheiro de volta.</span></div>
-  </div>
-</section>
-
-<style>
-.req .wrap{max-width:980px}
-.req .lead{margin-top:12px}
-.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}
-.r{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 26px}
-.r h3{font-size:20px;margin-bottom:12px}
-.r ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:15px}
-.r li{display:grid;grid-template-columns:120px 1fr;gap:12px;border-top:1px solid var(--line);padding-top:10px}
-.r li b{color:var(--mute);font-weight:700}
-.r .obs{color:var(--mute);font-size:14px;margin-top:14px}
-@media(max-width:760px){.rgrid{grid-template-columns:1fr}.r li{grid-template-columns:1fr;gap:2px}}
-</style>
-<section class="band req" id="requisitos">
-  <div class="wrap">
-    <h2>O que você precisa para usar</h2>
-    <p class="lead">Confira antes de assinar. Se ficar em dúvida se o seu aparelho roda, chama no WhatsApp.</p>
-    <div class="rgrid">
-      <div class="r">
-        <h3>App para Windows</h3>
-        <ul>
-          <li><b>Sistema</b><span>Windows 10 ou 11, 64 bits</span></li>
-          <li><b>Memória</b><span>8 GB de RAM recomendado</span></li>
-          <li><b>Espaço</b><span>Cerca de 6 GB livres</span></li>
-          <li><b>Internet</b><span>Para instalar (baixa a IA na instalação), entrar na conta e atualizar</span></li>
-        </ul>
-        <p class="obs">Não funciona em Mac nem Linux.</p>
-      </div>
-      <div class="r">
-        <h3>App para Android</h3>
-        <ul>
-          <li><b>Sistema</b><span>Android 7 ou mais novo</span></li>
-          <li><b>Memória</b><span>3 GB de RAM ou mais recomendado</span></li>
-          <li><b>Espaço</b><span>Pelo menos 1 GB livre (app, IA de legenda e seus vídeos)</span></li>
-          <li><b>Internet</b><span>No primeiro uso, para baixar a IA de legenda (60 a 190 MB). Depois, para confirmar a assinatura, que funciona até 7 dias sem internet</span></li>
-        </ul>
-        <p class="obs">Ainda não tem versão para iPhone. O app é instalado fora da Play Store, pelo link da área de membros.</p>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -345,10 +312,9 @@ details p{color:var(--mute);margin-top:8px}
   <div class="wrap">
     <h2>Perguntas frequentes</h2>
     <div style="margin-top:20px">
-      <details><summary>Funciona no celular?</summary><p>Funciona no Android 7 ou mais novo. O app é instalado pelo link da área de membros (fora da Play Store, então o celular pede para permitir a instalação; a aula mostra como). Ainda não tem versão para iPhone.</p></details>
-      <details><summary>Tem limite de vídeos?</summary><p>Não. Tanto no PC quanto no Android o vídeo é editado no seu próprio aparelho, então você edita quantos quiser.</p></details>
-      <details><summary>Preciso de um PC ou celular muito forte?</summary><p>Não precisa de PC gamer nem de celular top. Em aparelho mais simples a edição só demora um pouco mais. Veja os requisitos logo acima, em <a href="#requisitos">O que você precisa para usar</a>.</p></details>
-      <details><summary>Como eu recebo o acesso depois de comprar?</summary><p>Na hora, pela área de membros da Hotmart: lá tem o instalador do app de PC, o link do app de Android e as aulas. Você entra com o mesmo e-mail da compra e o código da compra (começa com HP).</p></details>
+      <details><summary>Funciona no celular?</summary><p>Funciona no Android! Você instala o app (APK) que fica na área de membros, entra com o e-mail da compra, escolhe o vídeo da galeria e exporta ele pronto. Por enquanto não tem versão para iPhone.</p></details>
+      <details><summary>Preciso de um PC muito forte?</summary><p>Não precisa de PC gamer, mas precisa de espaço livre em disco: as IAs do app rodam no seu próprio computador. Em PC mais simples, a edição só demora um pouco mais. E se não tiver PC, é só usar o app para Android.</p></details>
+      <details><summary>Como eu recebo o acesso depois de comprar?</summary><p>Na hora, pela área de membros da Hotmart: lá tem o instalador do app de PC, o APK para Android e as aulas. Você entra com o mesmo e-mail da compra.</p></details>
       <details><summary>Preciso ter o Claude para usar?</summary><p>Não. O app edita sozinho. O Claude é um extra: se você tiver uma conta, conecta com um clique e passa a pedir as edições por mensagem.</p></details>
       <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia pela Hotmart. Na assinatura, pode cancelar quando quiser.</p></details>
       <details><summary>Tem suporte?</summary><p>Tem, pelo WhatsApp e por e-mail (editando.ai.00@gmail.com).</p></details>
@@ -366,14 +332,14 @@ details p{color:var(--mute);margin-top:8px}
 <section class="band end">
   <div class="wrap">
     <h2>Pare de perder horas legendando vídeo</h2>
-    <p class="lead">Grave, mande para o Editando.ai pelo PC ou pelo Android, e poste.</p>
+    <p class="lead">Grave, mande para o Editando.ai pelo PC ou pelo celular, e poste.</p>
     <div class="row">
       <a class="btn" href="#planos">Escolher meu plano</a>
       <a class="btn wa" href="https://wa.me/5561993985303">Tirar dúvida no WhatsApp</a>
     </div>
   </div>
 </section>
-<footer class="foot">Editando.ai · Suporte: editando.ai.00@gmail.com · WhatsApp (61) 99398-5303 · <a href="privacidade.html">Política de privacidade</a></footer>
+<footer class="foot">Editando.ai · Suporte: editando.ai.00@gmail.com · WhatsApp (61) 99398-5303</footer>
 <script>document.querySelectorAll("video").forEach(function(v){v.muted=true;v.addEventListener("volumechange",function(){if(!v.muted)v.muted=true;});});</script>
 </body>
 </html>
