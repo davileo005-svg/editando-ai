@@ -12,7 +12,7 @@
    IDEA: a própria tela de um editor de vídeo noturno; o vídeo editado é a estrela
    PICTURE: o vídeo de demonstração real, grande, num "monitor" com brilho violeta
    COLOUR and TYPE: noite #0e0b1a, violeta da marca #7b4dff, amarelo da legenda #ffd21f; Plus Jakarta Sans
-   LAYOUT: hero com vídeo, 3 passos, bloco Claude, estilos, recursos, planos, perguntas, CTA */
+   LAYOUT: hero com vídeo, 3 passos, bloco Claude, estilos, recursos, preço único, perguntas, CTA */
 :root{color-scheme:dark;--bg:#0e0b1a;--bg2:#161228;--card:#1d1834;--line:#2d2650;--ink:#f3f0ff;--mute:#b4abd6;--vio:#7b4dff;--vio2:#a98bff;--yel:#ffd21f}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
@@ -56,7 +56,7 @@ a{color:inherit}
 .chip.novo{background:#3a2412;border-color:#8a4a24;color:#ffd9c4}
 @media(max-width:860px){.hgrid{grid-template-columns:1fr}.stage{order:-1;padding:0}.stage .screen{margin-right:0}.mini{display:none}}
 </style>
-<header class="top"><div class="logo">Editando<span>.ai</span></div><a class="s" href="#planos">Ver planos</a></header>
+<header class="top"><div class="logo">Editando<span>.ai</span></div><a class="s" href="#planos">Ver preço</a></header>
 <section class="band hero">
   <div class="wrap hgrid">
     <div>
@@ -64,7 +64,7 @@ a{color:inherit}
       <h1>Seu vídeo sai <em>editado sozinho</em>: legenda, cortes e efeitos em minutos</h1>
       <p class="lead">Grave, envie e poste. O Editando.ai pega o seu vídeo cru e devolve pronto para Reels, TikTok e Shorts, no computador ou direto do seu Android.</p>
       <a class="btn" href="#planos">Quero editar meus vídeos</a>
-      <div class="trust"><span><b>7 dias</b> de garantia</span><span>A partir de <b>R$ 16,67/mês</b></span><span><b>PC + Android</b> na mesma assinatura</span></div>
+      <div class="trust"><span><b>7 dias</b> de garantia</span><span><b>R$ 20</b> uma vez só, sem mensalidade</span><span><b>PC + Android</b> na mesma compra</span></div>
     </div>
     <div class="stage">
       <div class="screen">
@@ -226,7 +226,7 @@ a{color:inherit}
 </style>
 <section class="band feat">
   <div class="wrap">
-    <h2>Tudo o que vem na assinatura</h2>
+    <h2>Tudo o que vem na compra</h2>
     <div class="fgrid">
       <div class="f"><b>Legendas animadas</b><span>Sincronizadas palavra por palavra, no estilo que você escolher.</span></div>
       <div class="f"><b>Remove as pausas</b><span>Corta os silêncios e deixa o vídeo com ritmo.</span></div>
@@ -235,7 +235,7 @@ a{color:inherit}
       <div class="f"><b>Áudio melhorado</b><span>Voz mais limpa sem você mexer em nada.</span></div>
       <div class="f"><b>Gráficos animados</b><span>Elementos na tela para prender a atenção.</span></div>
       <div class="f"><b>Assistente de IA</b><span>Escreva o que quer: melhores momentos, versão de 15 ou 30 segundos.</span></div>
-      <div class="f"><b>No PC ou no Android</b><span>App para Windows e app para celular Android, os dois na mesma assinatura.</span></div>
+      <div class="f"><b>No PC ou no Android</b><span>App para Windows e app para celular Android, os dois na mesma compra.</span></div>
       <div class="f"><b>Atualizações e suporte</b><span>Novidades toda semana, aulas de instalação e suporte no WhatsApp.</span></div>
     </div>
   </div>
@@ -244,7 +244,7 @@ a{color:inherit}
 <style>
 .plans h2,.plans>.wrap>p{text-align:center}
 .plans .lead{margin:14px auto 0}
-.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:820px;margin:36px auto 0}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;max-width:460px;margin:36px auto 0}
 .p{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px}
 .p.best{border:2px solid var(--yel);background:#231c3f;position:relative}
 .p.best .rib{position:absolute;top:-14px;left:24px;background:var(--yel);color:#17120a;font-weight:800;font-size:13px;padding:5px 12px;border-radius:8px}
@@ -264,14 +264,14 @@ a{color:inherit}
 </style>
 <section class="band plans" id="planos">
   <div class="wrap">
-    <h2>Escolha o seu plano</h2>
-    <p class="lead">Menos que um lanche por mês para nunca mais legendar vídeo na mão. Os dois planos têm tudo: app de PC e app para Android.</p>
+    <h2>Pague uma vez, use para sempre</h2>
+    <p class="lead">Sem assinatura e sem mensalidade. Você paga uma única vez e o Editando.ai é seu: app de PC e app para Android, com as atualizações incluídas.</p>
     <div class="pgrid">
       <div class="p best">
-        <span class="rib">Melhor custo · economize R$ 38,80</span>
-        <h3>Plano Anual</h3>
-        <div class="price">R$ 200,00<small> /ano</small></div>
-        <p class="sub">Sai por R$ 16,67 por mês. Pix, boleto ou cartão em até 12x pela Hotmart.</p>
+        <span class="rib">Acesso vitalício · pagamento único</span>
+        <h3>Editando.ai completo</h3>
+        <div class="price">R$ 20,00<small> uma vez só</small></div>
+        <p class="sub">Nada de cobrança todo mês. Pix, boleto ou cartão pela Hotmart.</p>
         <ul class="inc">
           <li>App para Windows, sem limite de vídeos</li>
           <li>App para celular Android (APK)</li>
@@ -279,20 +279,7 @@ a{color:inherit}
           <li>Conexão com o Claude</li>
           <li>Atualizações e suporte no WhatsApp</li>
         </ul>
-        <a class="btn" href="https://pay.hotmart.com/L108709970U?off=ib4q415h">Assinar o anual</a>
-      </div>
-      <div class="p alt">
-        <h3>Plano Mensal</h3>
-        <div class="price">R$ 19,90<small> /mês</small></div>
-        <p class="sub">Cancele quando quiser e use até o fim do mês pago.</p>
-        <ul class="inc">
-          <li>App para Windows, sem limite de vídeos</li>
-          <li>App para celular Android (APK)</li>
-          <li>5 estilos e Assistente de IA</li>
-          <li>Conexão com o Claude</li>
-          <li>Atualizações e suporte no WhatsApp</li>
-        </ul>
-        <a class="btn" href="https://go.hotmart.com/L108709970U?off=8kvos6ja">Assinar o mensal</a>
+        <a class="btn" href="https://pay.hotmart.com/Q108895204E?off=izr85vq8">Quero o Editando.ai</a>
       </div>
     </div>
     <div class="guar"><b>7 dias</b><span>de garantia. Se não gostar, pede o reembolso pela Hotmart e recebe o dinheiro de volta.</span></div>
@@ -316,7 +303,8 @@ details p{color:var(--mute);margin-top:8px}
       <details><summary>Preciso de um PC muito forte?</summary><p>Não precisa de PC gamer, mas precisa de espaço livre em disco: as IAs do app rodam no seu próprio computador. Em PC mais simples, a edição só demora um pouco mais. E se não tiver PC, é só usar o app para Android.</p></details>
       <details><summary>Como eu recebo o acesso depois de comprar?</summary><p>Na hora, pela área de membros da Hotmart: lá tem o instalador do app de PC, o APK para Android e as aulas. Você entra com o mesmo e-mail da compra.</p></details>
       <details><summary>Preciso ter o Claude para usar?</summary><p>Não. O app edita sozinho. O Claude é um extra: se você tiver uma conta, conecta com um clique e passa a pedir as edições por mensagem.</p></details>
-      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia pela Hotmart. Na assinatura, pode cancelar quando quiser.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia pela Hotmart: pede o reembolso e recebe o dinheiro de volta. E não existe mensalidade para cancelar, você paga uma vez só.</p></details>
+      <details><summary>Vou ter que pagar de novo depois?</summary><p>Não. O pagamento é único: você paga R$ 20 uma vez e usa para sempre, com as atualizações incluídas. Não tem cobrança mensal nem anual.</p></details>
       <details><summary>Tem suporte?</summary><p>Tem, pelo WhatsApp e por e-mail (editando.ai.00@gmail.com).</p></details>
     </div>
   </div>
@@ -334,7 +322,7 @@ details p{color:var(--mute);margin-top:8px}
     <h2>Pare de perder horas legendando vídeo</h2>
     <p class="lead">Grave, mande para o Editando.ai pelo PC ou pelo celular, e poste.</p>
     <div class="row">
-      <a class="btn" href="#planos">Escolher meu plano</a>
+      <a class="btn" href="#planos">Quero o Editando.ai</a>
       <a class="btn wa" href="https://wa.me/5561993985303">Tirar dúvida no WhatsApp</a>
     </div>
   </div>
