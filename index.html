@@ -64,6 +64,7 @@ a{color:inherit}
       <h1>Seu vídeo sai <em>editado sozinho</em>: legenda, cortes e efeitos em minutos</h1>
       <p class="lead">Grave, envie e poste. O Editando.ai pega o seu vídeo cru e devolve pronto para Reels, TikTok e Shorts, no computador ou direto do seu Android.</p>
       <a class="btn" href="#planos">Quero editar meus vídeos</a>
+      <a href="#teste-gratis" style="display:inline-block;margin-left:16px;font-weight:700;color:var(--vio2);font-size:15px">ou teste grátis com um vídeo seu →</a>
       <div class="trust"><span><b>7 dias</b> de garantia</span><span><b>R$ 20</b> uma vez só, sem mensalidade</span><span><b>PC + Android</b> na mesma compra</span></div>
     </div>
     <div class="stage">
@@ -76,6 +77,57 @@ a{color:inherit}
         <video src="android.mp4?v=1" poster="android-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
       </a>
     </div>
+  </div>
+</section>
+
+<style>
+.ab{background:var(--bg2);border-top:1px solid var(--line)}
+.ab h2,.ab .lead{text-align:center}
+.ab .lead{margin:14px auto 0}
+.abgrid{display:grid;grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:clamp(18px,4vw,48px);margin-top:36px}
+.abc{position:relative}
+.abc video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:22px;background:#000;border:1px solid var(--line)}
+.abc .t{position:absolute;top:14px;left:14px;font-weight:800;font-size:14px;padding:6px 12px;border-radius:8px}
+.abc.a .t{background:#2d2650;color:var(--mute)}
+.abc.d .t{background:var(--yel);color:#17120a}
+.abc.d video{border:2px solid var(--yel);box-shadow:0 30px 70px -24px #ffd21f55}
+.ab .cap{text-align:center;color:var(--mute);font-size:14px;margin-top:18px}
+@media(max-width:560px){.abgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.abc .t{font-size:12px;top:10px;left:10px}}
+</style>
+<section class="band ab" id="antes-depois">
+  <div class="wrap">
+    <h2>O mesmo vídeo. <em style="font-style:normal;color:var(--yel)">Antes e depois</em> do Editando.ai</h2>
+    <p class="lead">Nada de efeito montado: à esquerda o vídeo do jeito que foi gravado, à direita o que o app devolveu sozinho.</p>
+    <div class="abgrid">
+      <div class="abc a"><video src="antes.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo antes da edição"></video><span class="t">Antes · cru</span></div>
+      <div class="abc d"><video src="depois.mp4" autoplay muted loop playsinline preload="metadata" aria-label="O mesmo vídeo editado pelo Editando.ai"></video><span class="t">Depois · Editando.ai</span></div>
+    </div>
+    <p class="cap">Editado em poucos minutos, só escolhendo o estilo e clicando em gerar.</p>
+  </div>
+</section>
+
+<style>
+.gratis{background:#ffd21f;color:#17120a}
+.ggrid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,5vw,64px);align-items:center}
+.gratis .lead{color:#3a2f05;margin-top:14px}
+.gratis .btn{background:#17120a;color:#ffd21f}
+.gsteps{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.gsteps li{background:#fff3b0;border-radius:14px;padding:14px 16px;font-weight:700}
+.gsteps li b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#17120a;color:#ffd21f;margin-right:10px;font-size:15px}
+@media(max-width:860px){.ggrid{grid-template-columns:1fr}}
+</style>
+<section class="band gratis" id="teste-gratis">
+  <div class="wrap ggrid">
+    <div>
+      <h2>Ainda em dúvida? Eu edito um vídeo seu de graça.</h2>
+      <p class="lead">Antes de pagar qualquer coisa, me manda um vídeo seu no direct do Instagram. Eu passo ele pelo Editando.ai e te devolvo pronto, para você ver com o seu próprio conteúdo.</p>
+      <div style="margin-top:26px"><a class="btn" href="https://ig.me/m/eai.editando">Mandar meu vídeo no direct</a></div>
+    </div>
+    <ol class="gsteps">
+      <li><b>1</b>Você manda um vídeo seu no direct</li>
+      <li><b>2</b>Eu edito com o app, do jeito que ele sai</li>
+      <li><b>3</b>Você recebe pronto e decide se quer o app</li>
+    </ol>
   </div>
 </section>
 
@@ -282,6 +334,7 @@ a{color:inherit}
         <a class="btn" href="https://pay.hotmart.com/Q108895204E?off=izr85vq8">Quero o Editando.ai</a>
       </div>
     </div>
+    <p class="lead" style="margin-top:18px;font-size:15px">R$ 20 é menos que um lanche, e você usa em todos os vídeos que gravar daqui pra frente. Ainda com dúvida? <a href="#teste-gratis" style="color:var(--yel);font-weight:700">Eu edito um vídeo seu de graça primeiro.</a></p>
     <div class="guar"><b>7 dias</b><span>de garantia. Se não gostar, pede o reembolso pela Hotmart e recebe o dinheiro de volta.</span></div>
   </div>
 </section>
@@ -328,6 +381,8 @@ details p{color:var(--mute);margin-top:8px}
   </div>
 </section>
 <footer class="foot">Editando.ai · Suporte: editando.ai.00@gmail.com · WhatsApp (61) 99398-5303</footer>
-<script>document.querySelectorAll("video").forEach(function(v){v.muted=true;v.addEventListener("volumechange",function(){if(!v.muted)v.muted=true;});});</script>
+<script>document.querySelectorAll("video").forEach(function(v){v.muted=true;v.addEventListener("volumechange",function(){if(!v.muted)v.muted=true;});});
+/* Some a seção de antes/depois enquanto antes.mp4 e depois.mp4 não estiverem na pasta */
+(function(){var s=document.getElementById("antes-depois");if(!s)return;function esconde(){s.style.display="none";}s.querySelectorAll("video").forEach(function(v){if(v.error||v.networkState===3)esconde();v.addEventListener("error",esconde);});})();</script>
 </body>
 </html>
