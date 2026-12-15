@@ -6,7 +6,7 @@
 <meta name="description" content="Editando.ai edita seus vídeos sozinho: legendas animadas, cortes, zoom e efeitos sonoros. No PC e agora também no app para Android.">
 <title>Editando.ai</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* VOICE: criador para criador, direto, empolgado sem exagero
    IDEA: a própria tela de um editor de vídeo noturno; o vídeo editado é a estrela
@@ -99,8 +99,8 @@ a{color:inherit}
     <h2>O mesmo vídeo. <em style="font-style:normal;color:var(--yel)">Antes e depois</em> do Editando.ai</h2>
     <p class="lead">Nada de efeito montado: à esquerda o vídeo do jeito que foi gravado, à direita o que o app devolveu sozinho.</p>
     <div class="abgrid">
-      <div class="abc a"><video src="antes.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo antes da edição"></video><span class="t">Antes · cru</span></div>
-      <div class="abc d"><video src="depois.mp4" autoplay muted loop playsinline preload="metadata" aria-label="O mesmo vídeo editado pelo Editando.ai"></video><span class="t">Depois · Editando.ai</span></div>
+      <div class="abc a"><video src="antes.mp4" autoplay muted loop playsinline preload="none" aria-label="Vídeo antes da edição"></video><span class="t">Antes · cru</span></div>
+      <div class="abc d"><video src="depois.mp4" autoplay muted loop playsinline preload="none" aria-label="O mesmo vídeo editado pelo Editando.ai"></video><span class="t">Depois · Editando.ai</span></div>
     </div>
     <p class="cap">Editado em poucos minutos, só escolhendo o estilo e clicando em gerar.</p>
   </div>
@@ -169,7 +169,7 @@ a{color:inherit}
       </div>
     </div>
     <div class="apkvid">
-      <video src="android.mp4?v=1" poster="android-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Gravação de tela do app Editando.ai para Android"></video>
+      <video src="android.mp4?v=1" poster="android-poster.jpg" autoplay muted loop playsinline preload="none" aria-label="Gravação de tela do app Editando.ai para Android"></video>
       <span class="tag">Tela real do app</span>
     </div>
   </div>
