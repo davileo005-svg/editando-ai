@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Como excluir a sua conta do Editando.ai e os dados dela.">
+<title>Excluir conta · Editando.ai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e0b1a;--card:#1d1834;--line:#2d2650;--ink:#f3f0ff;--mute:#b4abd6;--vio:#7c4dff;--vio2:#a98bff;--yel:#ffd21f;--red:#ff6b6b;--green:#5be3a0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Plus Jakarta Sans",system-ui,sans-serif}
+a{color:var(--vio2)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px max(5vw,18px);max-width:1180px;margin:0 auto}
+.logo{font-weight:800;font-size:22px;color:var(--ink);text-decoration:none}.logo span{color:var(--vio2)}
+.top a.s{font-weight:700;font-size:15px;text-decoration:none;color:var(--mute)}
+main{max-width:760px;margin:0 auto;padding:24px max(5vw,18px) 64px}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.1;margin:8px 0 10px;font-weight:800}
+.data{color:var(--mute);font-size:15px;margin:0 0 28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:22px 0}
+.card b.t{color:var(--yel)}
+h2{font-size:22px;margin:38px 0 8px;font-weight:800}
+p,li{color:#ddd6f5}
+ul,ol{padding-left:22px}
+li{margin:6px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:700}
+label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+input{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:#14102a;color:var(--ink);font:inherit}
+button{margin-top:18px;width:100%;padding:15px;border:0;border-radius:14px;background:var(--vio);color:#fff;font:700 16px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+button.perigo{background:#b3261e}
+button:disabled{opacity:.5;cursor:default}
+.msg{margin-top:14px;padding:12px 14px;border-radius:12px;display:none}
+.msg.erro{display:block;background:#3a1620;color:#ffb4b4}.msg.ok{display:block;background:#143326;color:#a6f3c9}
+.foot{text-align:center;color:var(--mute);font-size:14px;padding:28px 18px 40px;border-top:1px solid var(--line)}
+.foot a{color:var(--mute);margin:0 8px}
+@media(max-width:600px){table,thead,tbody,tr,th,td{display:block}thead{display:none}td{border:0;padding:4px 0}tr{border-bottom:1px solid var(--line);padding:10px 0}td:first-child{font-weight:800;color:var(--ink)}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="./">Editando<span>.ai</span></a><a class="s" href="./">Início</a></header>
+<main>
+
+  <h1>Excluir a sua conta</h1>
+  <p class="data">Editando.ai, por Thiago de Castro.</p>
+  <h2>Pelo app (o jeito mais rápido)</h2>
+  <ol>
+    <li>Abra o Editando.ai e toque em <strong>Conta</strong>, na barra de baixo.</li>
+    <li>Role até o fim e toque em <strong>Excluir minha conta</strong>.</li>
+    <li>Confirme em <strong>Excluir para sempre</strong>.</li>
+  </ol>
+  <h2>Por aqui, sem o app</h2>
+  <div class="card">
+    <p style="margin-top:0">Se você criou a conta com <strong>e-mail e senha</strong>, entre abaixo e exclua:</p>
+    <label for="email">E-mail</label><input id="email" type="email" autocomplete="email">
+    <label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password">
+    <button class="perigo" id="btn">Excluir minha conta para sempre</button>
+    <div class="msg" id="msg"></div>
+  </div>
+  <p>Entrou com o <strong>Google</strong> ou não lembra a senha? Mande um pedido pelo e-mail <a href="mailto:editando.ai.00@gmail.com?subject=Excluir%20minha%20conta">editando.ai.00@gmail.com</a> (do mesmo e-mail da conta) ou pelo WhatsApp <a href="https://wa.me/5561993985303">(61) 99398-5303</a>. Excluímos em até 7 dias e avisamos você.</p>
+  <h2>O que é apagado</h2>
+  <ul>
+    <li>Login (e-mail, senha criptografada ou vínculo com o Google).</li>
+    <li>Perfil: nome e WhatsApp.</li>
+  </ul>
+  <p>Tudo é apagado na hora dos nossos servidores; cópias de segurança automáticas somem em até 30 dias. Não guardamos nenhum dado da conta depois disso. Os vídeos que estão no seu celular continuam com você (nós nunca tivemos esses vídeos).</p>
+
+</main>
+<footer class="foot">Editando.ai · <a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a><a href="excluir-conta.html">Excluir conta</a><a href="https://wa.me/5561993985303">Suporte</a></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="conta.js"></script>
+<script>
+document.getElementById('btn').onclick = async () => {
+  const b = document.getElementById('btn');
+  const email = document.getElementById('email').value.trim(), senha = document.getElementById('senha').value;
+  if (!email || !senha) return mostrar('msg','Digite o e-mail e a senha.',false);
+  if (!confirm('Excluir a sua conta para sempre? Não dá para desfazer.')) return;
+  b.disabled = true;
+  const { data, error } = await sb.auth.signInWithPassword({ email, password: senha });
+  if (error) { b.disabled = false; return mostrar('msg','E-mail ou senha errados.',false); }
+  const r = await fetch('https://dnymlmkotbrqedoaqsaj.supabase.co/functions/v1/excluir-conta', {
+    method: 'POST', headers: { Authorization: 'Bearer ' + data.session.access_token, 'Content-Type': 'application/json' }, body: '{}' });
+  await sb.auth.signOut();
+  if (r.ok) mostrar('msg','Pronto. A sua conta e os dados dela foram excluídos.',true);
+  else { b.disabled = false; mostrar('msg','Não deu certo agora. Tente de novo ou fale com o suporte.',false); }
+};
+</script>
+</body>
+</html>
