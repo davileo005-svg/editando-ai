@@ -3,511 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Poste vídeos com cara de profissional sem passar horas editando. O Editando.ai coloca legenda, cortes, zoom e efeitos sozinho, no PC e no Android.">
-<title>Editando.ai</title>
+<meta name="description" content="Editando.ai: app de Android que edita seus vídeos sozinho, com legenda, cortes e efeitos.">
+<title>Editando.ai · Editor automático de Reels e TikTok</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: criador para criador, direto, empolgado sem exagero
-   IDEA: a própria tela de um editor de vídeo noturno; o vídeo editado é a estrela
-   PICTURE: o vídeo de demonstração real, grande, num "monitor" com brilho violeta
-   COLOUR and TYPE: noite #0e0b1a, violeta da marca #7b4dff, amarelo da legenda #ffd21f; Plus Jakarta Sans
-   LAYOUT: hero com vídeo, 3 passos, bloco Claude, estilos, recursos, preço único, perguntas, CTA */
-:root{color-scheme:dark;--bg:#0e0b1a;--bg2:#161228;--card:#1d1834;--line:#2d2650;--ink:#f3f0ff;--mute:#b4abd6;--vio:#7b4dff;--vio2:#a98bff;--yel:#ffd21f}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
-h2{font-size:clamp(30px,4.4vw,46px);font-weight:800}
-p{margin:0}
-a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto}
-.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:14px;background:var(--yel);color:#17120a;font-weight:800;font-size:17px;text-decoration:none;transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn:focus-visible{outline:3px solid var(--vio2);outline-offset:3px}
-.lead{color:var(--mute);font-size:18px;max-width:60ch}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{color-scheme:dark;--bg:#0e0b1a;--card:#1d1834;--line:#2d2650;--ink:#f3f0ff;--mute:#b4abd6;--vio:#7c4dff;--vio2:#a98bff;--yel:#ffd21f;--red:#ff6b6b;--green:#5be3a0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Plus Jakarta Sans",system-ui,sans-serif}
+a{color:var(--vio2)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px max(5vw,18px);max-width:1180px;margin:0 auto}
+.logo{font-weight:800;font-size:22px;color:var(--ink);text-decoration:none}.logo span{color:var(--vio2)}
+.top a.s{font-weight:700;font-size:15px;text-decoration:none;color:var(--mute)}
+main{max-width:760px;margin:0 auto;padding:24px max(5vw,18px) 64px}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.1;margin:8px 0 10px;font-weight:800}
+.data{color:var(--mute);font-size:15px;margin:0 0 28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:22px 0}
+.card b.t{color:var(--yel)}
+h2{font-size:22px;margin:38px 0 8px;font-weight:800}
+p,li{color:#ddd6f5}
+ul,ol{padding-left:22px}
+li{margin:6px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:700}
+label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+input{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:#14102a;color:var(--ink);font:inherit}
+button{margin-top:18px;width:100%;padding:15px;border:0;border-radius:14px;background:var(--vio);color:#fff;font:700 16px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+button.perigo{background:#b3261e}
+button:disabled{opacity:.5;cursor:default}
+.msg{margin-top:14px;padding:12px 14px;border-radius:12px;display:none}
+.msg.erro{display:block;background:#3a1620;color:#ffb4b4}.msg.ok{display:block;background:#143326;color:#a6f3c9}
+.foot{text-align:center;color:var(--mute);font-size:14px;padding:28px 18px 40px;border-top:1px solid var(--line)}
+.foot a{color:var(--mute);margin:0 8px}
+@media(max-width:600px){table,thead,tbody,tr,th,td{display:block}thead{display:none}td{border:0;padding:4px 0}tr{border-bottom:1px solid var(--line);padding:10px 0}td:first-child{font-weight:800;color:var(--ink)}}
 </style>
 </head>
 <body>
+<header class="top"><a class="logo" href="./">Editando<span>.ai</span></a><a class="s" href="./">Início</a></header>
+<main>
 
-<style>
-.top{display:flex;justify-content:space-between;align-items:center;padding:18px max(5vw,18px)}
-.logo{font-weight:800;font-size:22px}.logo span{color:var(--vio2)}
-.top a.s{font-weight:700;font-size:15px;text-decoration:none;color:var(--mute)}
-.hero{padding-top:20px;background:radial-gradient(ellipse 70% 60% at 75% 40%,#2b1a6b 0%,transparent 70%)}
-.hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,64px);align-items:center}
-.chip{display:inline-flex;align-items:center;gap:8px;background:#2a2150;border:1px solid #43378a;color:#e6deff;border-radius:99px;padding:7px 14px;font-size:14px;font-weight:700;margin-bottom:20px}
-.chip i{width:8px;height:8px;border-radius:50%;background:#e8875b;display:block}
-.hero h1{font-size:clamp(36px,5.6vw,60px);font-weight:800;letter-spacing:-.02em}
-.hero h1 em{font-style:normal;color:var(--yel)}
-.hero .lead{margin:18px 0 28px}
-.trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;color:var(--mute);font-size:14px}
-.trust b{color:var(--ink)}
-.screen{position:relative;border-radius:20px;padding:10px;background:linear-gradient(160deg,#3a2b85,#1b1538);box-shadow:0 30px 80px -20px #7b4dff88}
-.screen video{display:block;width:100%;border-radius:12px;background:#000;aspect-ratio:1280/696}
-.screen .tag{position:absolute;left:18px;bottom:-16px;background:var(--yel);color:#17120a;font-weight:800;font-size:14px;padding:8px 14px;border-radius:10px}
-.stage{position:relative;padding:0 0 40px 0}
-.stage .screen{margin-right:clamp(40px,7vw,86px)}
-.mini{position:absolute;right:0;bottom:0;width:clamp(118px,15vw,170px);filter:drop-shadow(0 30px 40px #000)}
-.mini video{display:block;width:100%;aspect-ratio:800/1712;border-radius:24px;background:#000;object-fit:cover}
-.mini .lbl{position:absolute;top:-14px;right:10px;background:#e8875b;color:#1c0f08;font-weight:800;font-size:12px;padding:5px 10px;border-radius:8px;white-space:nowrap}
-.chip.novo{background:#3a2412;border-color:#8a4a24;color:#ffd9c4}
-@media(max-width:860px){.hgrid{grid-template-columns:1fr}.stage{order:-1;padding:0}.stage .screen{margin-right:0}.mini{display:none}}
-</style>
-<header class="top"><div class="logo">Editando<span>.ai</span></div><a class="s" href="#planos">Ver preço</a></header>
-<section class="band hero">
-  <div class="wrap hgrid">
-    <div>
-      <a class="chip novo" href="#novidades" style="text-decoration:none"><i></i>Novo no Android: conversor, separador de voz e nota de gancho →</a>
-      <h1>Poste vídeos com <em>cara de profissional</em> sem passar horas editando</h1>
-      <p class="lead">Você só grava. O Editando.ai coloca legenda, cortes, zoom e efeitos sonoros sozinho e devolve o vídeo pronto para Reels, TikTok e Shorts, no PC ou no Android.</p>
-      <a class="btn" href="#planos">Quero meus vídeos prontos</a>
-      <a href="#teste-gratis" style="display:inline-block;margin-left:16px;font-weight:700;color:var(--vio2);font-size:15px">ou teste grátis com um vídeo seu →</a>
-      <div class="trust"><span><b>7 dias</b> de garantia</span><span><b>R$ 37</b> uma vez só, sem mensalidade</span><span><b>PC + Android</b> na mesma compra</span></div>
-    </div>
-    <div class="stage">
-      <div class="screen">
-        <video src="demo.mp4?v=2" poster="poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Demonstração do Editando.ai editando um vídeo no computador"></video>
-        <span class="tag">▶ Demonstração real do app</span>
-      </div>
-      <a class="mini" href="#android" aria-label="Ver o app para Android">
-        <span class="lbl">App Android</span>
-        <video src="android.mp4?v=1" poster="android-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-      </a>
-    </div>
+  <h1>Grave. A gente <span style="color:var(--yel)">edita.</span></h1>
+  <p class="data">Editando.ai é um app de Android que edita seus vídeos curtos sozinho: legenda palavra por palavra, cortes das pausas, zoom, efeitos e música, direto no celular.</p>
+  <div class="card">
+    <b class="t">Em breve na Google Play.</b>
+    <p>O app está em fase de testes. Quer ser avisado quando sair? Fale com a gente no <a href="https://wa.me/5561993985303">WhatsApp</a> ou siga <a href="https://www.instagram.com/eai.editando/">@eai.editando</a> no Instagram.</p>
   </div>
-</section>
+  <h2>Links úteis</h2>
+  <ul>
+    <li><a href="privacidade.html">Política de privacidade</a></li>
+    <li><a href="termos.html">Termos de uso</a></li>
+    <li><a href="excluir-conta.html">Como excluir a sua conta</a></li>
+    <li>Suporte: <a href="mailto:editando.ai.00@gmail.com">editando.ai.00@gmail.com</a> · WhatsApp <a href="https://wa.me/5561993985303">(61) 99398-5303</a></li>
+  </ul>
 
-<style>
-.prob{background:var(--bg)}
-.prob h2,.prob>.wrap>.lead{text-align:center}
-.prob>.wrap>.lead{margin:14px auto 0}
-.pgr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
-.pc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:8px}
-.pc .k{font-size:13px;font-weight:800;color:#e8875b;text-transform:uppercase;letter-spacing:.06em}
-.pc b{font-size:20px;line-height:1.2}
-.pc span{color:var(--mute);font-size:16px}
-@media(max-width:860px){.pgr{grid-template-columns:1fr}}
-</style>
-<section class="band prob" id="problema">
-  <div class="wrap">
-    <h2>Editar vídeo virou o seu segundo emprego</h2>
-    <p class="lead">Você tem a ideia, grava, e aí trava na edição. Não é falta de talento: é que a edição na mão rouba o tempo que devia ir para o conteúdo.</p>
-    <div class="pgr">
-      <div class="pc"><span class="k">O tempo</span><b>Uma hora no CapCut para um minuto de vídeo</b><span>Legenda palavra por palavra, cortar pausa, encaixar efeito. Todo dia, em todo vídeo.</span></div>
-      <div class="pc"><span class="k">A sensação</span><b>Seu vídeo parece amador perto dos outros</b><span>Você vê criadores com vídeos dinâmicos e o seu fica parado. Aí posta cru, ou nem posta.</span></div>
-      <div class="pc"><span class="k">O que não é justo</span><b>Criar conteúdo não devia exigir virar editor</b><span>Quem tem algo bom para falar merece um vídeo à altura, sem pagar editor nem assinatura em dólar.</span></div>
-    </div>
-  </div>
-</section>
+</main>
+<footer class="foot">Editando.ai · <a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a><a href="excluir-conta.html">Excluir conta</a><a href="https://wa.me/5561993985303">Suporte</a></footer>
 
-<style>
-.ab{background:var(--bg2);border-top:1px solid var(--line)}
-.ab h2,.ab .lead{text-align:center}
-.ab .lead{margin:14px auto 0}
-.abgrid{display:grid;grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:clamp(18px,4vw,48px);margin-top:36px}
-.abc{position:relative}
-.abc video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:22px;background:#000;border:1px solid var(--line)}
-.abc .t{position:absolute;top:14px;left:14px;font-weight:800;font-size:14px;padding:6px 12px;border-radius:8px}
-.abc.a .t{background:#2d2650;color:var(--mute)}
-.abc.d .t{background:var(--yel);color:#17120a}
-.abc.d video{border:2px solid var(--yel);box-shadow:0 30px 70px -24px #ffd21f55}
-.ab .cap{text-align:center;color:var(--mute);font-size:14px;margin-top:18px}
-@media(max-width:560px){.abgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.abc .t{font-size:12px;top:10px;left:10px}}
-</style>
-<section class="band ab" id="antes-depois">
-  <div class="wrap">
-    <h2>O mesmo vídeo. <em style="font-style:normal;color:var(--yel)">Antes e depois</em> do Editando.ai</h2>
-    <p class="lead">Nada de efeito montado: à esquerda o vídeo do jeito que foi gravado, à direita o que o app devolveu sozinho.</p>
-    <div class="abgrid">
-      <div class="abc a"><video src="antes.mp4" autoplay muted loop playsinline preload="none" aria-label="Vídeo antes da edição"></video><span class="t">Antes · cru</span></div>
-      <div class="abc d"><video src="depois.mp4" autoplay muted loop playsinline preload="none" aria-label="O mesmo vídeo editado pelo Editando.ai"></video><span class="t">Depois · Editando.ai</span></div>
-    </div>
-    <p class="cap">Editado em poucos minutos, só escolhendo o estilo e clicando em gerar.</p>
-  </div>
-</section>
-
-<style>
-.guia{background:var(--bg)}
-.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
-.guia .lead{margin-top:14px}
-.dep{display:grid;gap:14px}
-.dq{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yel);border-radius:16px;padding:18px 20px}
-.dq p{font-size:18px;font-weight:700}
-.dq span{display:block;color:var(--mute);font-size:14px;margin-top:6px}
-.gl{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
-.gl li{display:grid;grid-template-columns:22px 1fr;gap:6px;color:var(--ink)}
-.gl li::before{content:"✓";color:var(--yel);font-weight:800}
-@media(max-width:860px){.ggrid{grid-template-columns:1fr}}
-</style>
-<section class="band guia" id="guia">
-  <div class="wrap ggrid">
-    <div>
-      <h2>A gente sabe como é travar na edição</h2>
-      <p class="lead">Você grava e trava na hora de editar. O Editando.ai foi feito para tirar esse peso de você: ele faz a parte chata do jeito que os vídeos que prendem fazem.</p>
-      <ul class="gl">
-        <li>Legenda sincronizada palavra por palavra</li>
-        <li>Cortes nas pausas para o vídeo ter ritmo</li>
-        <li>Zoom e efeitos sonoros nos momentos fortes</li>
-        <li>Nota do seu gancho antes de você postar</li>
-      </ul>
-      <p class="lead" style="margin-top:18px;font-size:16px">Feito no Brasil, por quem também grava vídeo todo dia. Em português, com preço em real e suporte de gente de verdade no WhatsApp.</p>
-    </div>
-    <div class="dep">
-      <div class="dq"><p>"Eu gostei bastante, achei muito interessante e funcional, principalmente para as pessoas que utilizam Android."</p><span>Criador que testou o app para Android</span></div>
-      <div class="dq"><p>"O app é muito bom."</p><span>Criador que testou o app para Android</span></div>
-    </div>
-  </div>
-</section>
-
-<style>
-.steps{background:var(--bg2)}
-.sgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:center}
-.list{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:18px}
-.list li{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start}
-.num{width:48px;height:48px;border-radius:14px;background:var(--vio);display:grid;place-items:center;font-weight:800;font-size:20px}
-.list b{display:block;font-size:19px}
-.list span{color:var(--mute)}
-.shot{border-radius:16px;border:1px solid var(--line);width:100%;height:auto;display:block;box-shadow:0 24px 60px -24px #000}
-@media(max-width:860px){.sgrid{grid-template-columns:1fr}}
-</style>
-<section class="band steps">
-  <div class="wrap sgrid">
-    <div>
-      <h2>Como funciona: 3 passos e acabou</h2>
-      <ol class="list">
-        <li><div class="num">1</div><div><b>Escolha o estilo</b><span>Viral, Cinematográfico, Podcast, Publicitário ou Clean.</span></div></li>
-        <li><div class="num">2</div><div><b>Envie o seu vídeo</b><span>Arraste no PC ou escolha da galeria do Android. MP4, MOV, MKV, AVI ou WEBM.</span></div></li>
-        <li><div class="num">3</div><div><b>Toque em Gerar vídeo</b><span>O app tira as pausas, coloca legenda animada, zoom, efeitos sonoros e melhora o áudio.</span></div></li>
-      </ol>
-    </div>
-    <img class="shot" src="app-editor.jpg" alt="Tela do editor do Editando.ai com o vídeo carregado e os recursos de edição marcados" width="1286" height="854" loading="lazy">
-  </div>
-</section>
-
-<style>
-.apk{background:#120e22;border-top:1px solid var(--line);overflow:hidden}
-.apkgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,80px);align-items:center}
-.apk-k{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;background:#163b28;color:#8ff0bd;border:1px solid #2b6b49;padding:6px 12px;border-radius:8px;margin-bottom:18px}
-.apk-k i{width:8px;height:8px;border-radius:50%;background:#5ee0a0;display:block}
-.apk h2 em{font-style:normal;color:#5ee0a0}
-.apk .lead{margin-top:16px}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;padding:0;list-style:none}
-.tools li{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14px;font-weight:700;color:#e6deff}
-.apk .duo{margin-top:22px}
-.apkvid{position:relative;justify-self:center;width:min(320px,74vw)}
-.apkvid video{display:block;width:100%;height:auto;aspect-ratio:800/1712;border-radius:44px;background:#000;filter:drop-shadow(0 40px 60px #5ee0a033)}
-.apkvid .tag{position:absolute;left:-26px;bottom:120px;background:#5ee0a0;color:#0c2418;font-weight:800;font-size:14px;padding:8px 14px;border-radius:10px;transform:rotate(3deg)}
-.apk .row{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:28px}
-.apk .row small{color:var(--mute);font-size:14px}
-@media(max-width:860px){.apkgrid{grid-template-columns:1fr}.apkvid{order:-1}.apkvid .tag{left:-8px}}
-</style>
-<section class="band apk" id="android">
-  <div class="wrap apkgrid">
-    <div>
-      <span class="apk-k"><i></i>App para Android</span>
-      <h2>O Editando.ai inteiro, <em>instalado no seu celular</em></h2>
-      <p class="lead">Baixe o app para Android, entre com o e-mail da compra e edite direto pelo celular: escolha o vídeo da galeria, escolha o estilo e exporte pronto para postar.</p>
-      <ul class="tools" aria-label="Ferramentas do app Android">
-        <li>Legendas</li><li>Cortes</li><li>Títulos</li><li>Gráficos animados</li><li>Efeitos sonoros</li><li>Música</li><li>Áudio</li><li>Cor</li><li>Zoom</li><li>Velocidade</li><li>Formato</li><li>Marca d'água</li><li>Conversor MP3</li><li>Separador de voz</li><li>Nota de gancho</li>
-      </ul>
-      <div class="duo">
-        <div><b>Estilos prontos</b><span>Viral, Cinematográfico, Podcast e mais, com um toque.</span></div>
-        <div><b>Música sem direitos autorais</b><span>Trilhas livres, escolhidas pelo clima do vídeo.</span></div>
-        <div><b>Cor automática</b><span>Arruma brilho, contraste e vídeo de iPhone (HDR).</span></div>
-        <div><b>Qualquer formato</b><span>9:16 para Reels e TikTok, 1:1 para o feed ou 4:5.</span></div>
-      </div>
-      <div class="row">
-        <a class="btn" href="#planos">Quero o app no meu Android</a>
-        <small>O APK fica na área de membros, junto com o app de PC.</small>
-      </div>
-    </div>
-    <div class="apkvid">
-      <video src="android.mp4?v=1" poster="android-poster.jpg" autoplay muted loop playsinline preload="none" aria-label="Gravação de tela do app Editando.ai para Android"></video>
-      <span class="tag">Tela real do app</span>
-    </div>
-  </div>
-</section>
-
-<style>
-.novas{background:var(--bg);border-top:1px solid var(--line)}
-.novas .k{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;background:#3a2412;color:#ffd9c4;border:1px solid #8a4a24;padding:6px 12px;border-radius:8px;margin-bottom:18px}
-.novas .k i{width:8px;height:8px;border-radius:50%;background:#e8875b;display:block}
-.novas .lead{margin-top:14px}
-.ngrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
-.n{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}
-.n .ico{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
-.n b{font-size:20px;line-height:1.2}
-.n span{color:var(--mute);font-size:15px}
-.n em{font-style:normal;font-size:14px;font-weight:700;color:#e6deff;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
-@media(max-width:860px){.ngrid{grid-template-columns:1fr}}
-</style>
-<section class="band novas" id="novidades">
-  <div class="wrap">
-    <span class="k"><i></i>Atualização nova · app Android</span>
-    <h2>3 ferramentas novas que todo criador procura</h2>
-    <p class="lead">Já estão no app para Android, sem pagar nada a mais. Quem já comprou recebe na atualização.</p>
-    <div class="ngrid">
-      <div class="n"><span class="ico" style="color:#5ee0a0">Conversor</span><b>Vídeo vira MP3 em boa qualidade</b><span>Pegou um vídeo com um áudio bom? Transforma em MP3 direto no celular, sem site cheio de anúncio.</span><em>Para usar o áudio em outros vídeos</em></div>
-      <div class="n"><span class="ico" style="color:#ffb547">Separador</span><b>Separa a voz da música</b><span>Tira a música de fundo e fica só a voz, ou tira a voz e fica só a música. Tudo pelo app.</span><em>Para limpar a fala ou pegar só a batida</em></div>
-      <div class="n"><span class="ico" style="color:#ff6fae">Nota de gancho</span><b>Seu começo prende ou não?</b><span>O app dá uma nota para o começo do seu vídeo, antes de você postar. Assim você sabe se as pessoas vão ficar ou passar.</span><em>Para não perder gente nos 3 primeiros segundos</em></div>
-    </div>
-    <div style="margin-top:28px"><a class="btn" href="#planos">Quero essas ferramentas</a></div>
-  </div>
-</section>
-
-<style>
-.claude{background:#e8875b;color:#1c0f08}
-.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
-.claude .lead{color:#3d1f10;margin-top:16px}
-.claude .k{display:inline-block;font-weight:800;font-size:14px;background:#1c0f08;color:#ffd9c4;padding:6px 12px;border-radius:8px;margin-bottom:18px}
-.pts{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px;font-weight:700}
-.pts li::before{content:"✓";display:inline-block;width:26px;color:#1c0f08}
-.chat{background:#faf6f2;border-radius:22px;padding:22px;display:grid;gap:12px;box-shadow:0 30px 60px -28px #5a2a10}
-.msg{max-width:88%;padding:13px 16px;border-radius:16px;font-size:16px;line-height:1.45}
-.me{justify-self:end;background:#1c0f08;color:#fff;border-bottom-right-radius:4px}
-.cl{background:#fff;border:1px solid #ecdcd0;color:#2b1a10;border-bottom-left-radius:4px}
-.cl small{display:block;font-weight:800;color:#c2552a;font-size:13px;margin-bottom:4px}
-.file{display:flex;gap:10px;align-items:center;margin-top:8px;background:#f6ece5;border-radius:10px;padding:9px 12px;font-weight:700;font-size:14px}
-.file i{width:30px;height:38px;border-radius:5px;background:var(--vio);display:block;flex:none}
-.cap{font-size:13px;color:#5b3a28;text-align:center}
-@media(max-width:860px){.cgrid{grid-template-columns:1fr}}
-</style>
-<section class="band claude" id="claude">
-  <div class="wrap cgrid">
-    <div>
-      <span class="k">Só o Editando.ai faz isso · no app de PC</span>
-      <h2>Fale com o Claude. Ele edita o vídeo por você.</h2>
-      <p class="lead">O Editando.ai se conecta à sua conta do Claude com um clique, nas Configurações do app. A partir daí você só escreve o que quer, do jeito que falaria com um editor, e o Claude usa as ferramentas do app para montar o vídeo. O arquivo pronto aparece no seu computador.</p>
-      <ul class="pts">
-        <li>Pede cortes, legenda, efeitos e cor por mensagem</li>
-        <li>Pede várias versões: 15 s, 30 s, melhores momentos</li>
-        <li>Usa a sua própria conta do Claude</li>
-      </ul>
-    </div>
-    <div>
-      <div class="chat" role="img" aria-label="Exemplo de conversa com o Claude editando um vídeo">
-        <div class="msg me">Edita o vídeo cru da minha área de trabalho no estilo viral, com legenda amarela e efeitos sonoros. Faz uma versão de 30 segundos também.</div>
-        <div class="msg cl"><small>Claude</small>Pronto! Tirei as pausas, coloquei legenda palavra por palavra, zoom nos momentos fortes e efeitos sonoros. Fiz as duas versões:
-          <div class="file"><i></i>video_viral.mp4</div>
-          <div class="file"><i></i>video_viral_30s.mp4</div>
-        </div>
-      </div>
-      <p class="cap">Exemplo de pedido. O conector do Claude é opcional: o app também edita sozinho.</p>
-    </div>
-  </div>
-</section>
-
-<style>
-.styles .wrap>p{margin-top:14px}
-.sty{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:32px 0}
-.st{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.st b{display:block;font-size:18px;margin-bottom:6px}
-.st span{color:var(--mute);font-size:14px;display:block}
-.st em{display:block;font-style:normal;font-size:13px;font-weight:700;margin-top:10px}
-@media(max-width:960px){.sty{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.sty{grid-template-columns:1fr}}
-</style>
-<section class="band styles">
-  <div class="wrap">
-    <h2>Um editor diferente para cada tipo de vídeo</h2>
-    <p class="lead">Cada estilo tem o próprio jeito de cortar, legendar e colocar efeito.</p>
-    <div class="sty">
-      <div class="st"><b>Viral</b><span>Legenda palavra por palavra, cortes secos, zoom e efeitos sonoros.</span><em style="color:#ffb547">Cortes · Zoom · SFX</em></div>
-      <div class="st"><b>Cinematográfico</b><span>Legenda discreta, ritmo natural e cor de cinema.</span><em style="color:#7fb0ff">Barras · Cor · Calmo</em></div>
-      <div class="st"><b>Podcast</b><span>Legenda em caixa, ótima para conversas.</span><em style="color:#5ee0a0">Voz limpa · Caixa</em></div>
-      <div class="st"><b>Publicitário</b><span>Legenda de impacto na cor da marca, título e chamada final.</span><em style="color:#ff6fae">Título · CTA · Logo</em></div>
-      <div class="st"><b>Clean</b><span>Legenda branca limpa, sem enfeites e sem pressa.</span><em style="color:var(--mute)">Simples · Discreto</em></div>
-    </div>
-    <img class="shot" src="app-estilos.jpg" alt="Tela inicial do Editando.ai com os cinco estilos de edição" width="1286" height="853" loading="lazy">
-  </div>
-</section>
-
-<style>
-.feat{background:var(--bg2)}
-.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:32px}
-.f{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.f b{display:block;font-size:17px;margin-bottom:4px}
-.f span{color:var(--mute);font-size:15px}
-@media(max-width:860px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.fgrid{grid-template-columns:1fr}}
-</style>
-<section class="band feat">
-  <div class="wrap">
-    <h2>Tudo o que vem na compra</h2>
-    <div class="fgrid">
-      <div class="f"><b>Legendas animadas</b><span>Sincronizadas palavra por palavra, no estilo que você escolher.</span></div>
-      <div class="f"><b>Remove as pausas</b><span>Corta os silêncios e deixa o vídeo com ritmo.</span></div>
-      <div class="f"><b>Zoom e movimento</b><span>Dá dinâmica nos momentos fortes da fala.</span></div>
-      <div class="f"><b>Efeitos sonoros</b><span>Whoosh e transições nos lugares certos.</span></div>
-      <div class="f"><b>Áudio melhorado</b><span>Voz mais limpa sem você mexer em nada.</span></div>
-      <div class="f"><b>Gráficos animados</b><span>Elementos na tela para prender a atenção.</span></div>
-      <div class="f"><b>Assistente de IA</b><span>Escreva o que quer: melhores momentos, versão de 15 ou 30 segundos.</span></div>
-      <div class="f"><b>No PC ou no Android</b><span>App para Windows e app para celular Android, os dois na mesma compra.</span></div>
-      <div class="f"><b>Atualizações e suporte</b><span>Novidades toda semana, aulas de instalação e suporte no WhatsApp.</span></div>
-    </div>
-  </div>
-</section>
-
-<style>
-.gratis{background:#ffd21f;color:#17120a}
-.ggrid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,5vw,64px);align-items:center}
-.gratis .lead{color:#3a2f05;margin-top:14px}
-.gratis .btn{background:#17120a;color:#ffd21f}
-.gsteps{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-.gsteps li{background:#fff3b0;border-radius:14px;padding:14px 16px;font-weight:700}
-.gsteps li b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#17120a;color:#ffd21f;margin-right:10px;font-size:15px}
-@media(max-width:860px){.ggrid{grid-template-columns:1fr}}
-</style>
-<section class="band gratis" id="teste-gratis">
-  <div class="wrap ggrid">
-    <div>
-      <h2>Ainda em dúvida? Eu edito um vídeo seu de graça.</h2>
-      <p class="lead">Antes de pagar qualquer coisa, me manda um vídeo seu no direct do Instagram. Eu passo ele pelo Editando.ai e te devolvo pronto, para você ver com o seu próprio conteúdo.</p>
-      <div style="margin-top:26px"><a class="btn" href="https://ig.me/m/eai.editando">Mandar meu vídeo no direct</a></div>
-    </div>
-    <ol class="gsteps">
-      <li><b>1</b>Você manda um vídeo seu no direct</li>
-      <li><b>2</b>Eu edito com o app, do jeito que ele sai</li>
-      <li><b>3</b>Você recebe pronto e decide se quer o app</li>
-    </ol>
-  </div>
-</section>
-
-<style>
-.stk{background:var(--bg2);border-top:1px solid var(--line)}
-.stk h2{text-align:center}
-.sgrid{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:18px;max-width:960px;margin:36px auto 0}
-.sc{border-radius:20px;padding:26px;border:1px solid var(--line);height:100%}
-.sc h3{font-size:20px;margin-bottom:14px}
-.sc ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.sc li{display:grid;grid-template-columns:22px 1fr;gap:6px}
-.sc.n{background:#221a2a}.sc.n h3{color:#e8875b}.sc.n li::before{content:"✕";color:#e8875b;font-weight:800}
-.sc.s{background:#231c3f;border:2px solid var(--yel)}.sc.s h3{color:var(--yel)}.sc.s li::before{content:"✓";color:var(--yel);font-weight:800}
-@media(max-width:760px){.sgrid{grid-template-columns:1fr}}
-</style>
-<section class="band stk" id="antes-e-depois-da-rotina">
-  <div class="wrap">
-    <h2>Daqui a um mês, qual destas é a sua rotina?</h2>
-    <div class="sgrid">
-      <div class="sc n"><h3>Continuando a editar na mão</h3><ul>
-        <li>Mais um mês gastando horas em cada vídeo</li>
-        <li>Vídeos postados crus, ou ideias que nunca saem do celular</li>
-        <li>Ver criadores com edição melhor crescendo na sua frente</li>
-      </ul></div>
-      <div class="sc s"><h3>Com o Editando.ai</h3><ul>
-        <li>Você grava e o vídeo sai pronto em minutos</li>
-        <li>Posta todo dia, com vídeo que prende até o fim</li>
-        <li>Seu tempo vai para o conteúdo, não para a edição</li>
-      </ul></div>
-    </div>
-  </div>
-</section>
-
-<style>
-.plans h2,.plans>.wrap>p{text-align:center}
-.plans .lead{margin:14px auto 0}
-.pgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;max-width:460px;margin:36px auto 0}
-.p{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px}
-.p.best{border:2px solid var(--yel);background:#231c3f;position:relative}
-.p.best .rib{position:absolute;top:-14px;left:24px;background:var(--yel);color:#17120a;font-weight:800;font-size:13px;padding:5px 12px;border-radius:8px}
-.p h3{font-size:20px}
-.price{font-size:clamp(36px,5vw,46px);font-weight:800;white-space:nowrap}
-.price small{font-size:17px;color:var(--mute);font-weight:700}
-.p .sub{color:var(--mute);font-size:15px}
-.p .btn{margin-top:auto;width:100%}
-.inc{list-style:none;padding:0;margin:0 0 6px;display:grid;gap:8px;font-size:15px}
-.inc li{display:grid;grid-template-columns:22px 1fr;gap:6px}
-.inc li::before{content:"✓";color:var(--yel);font-weight:800}
-.inc li.fund{background:#3a2412;border:1px solid #8a4a24;border-radius:12px;padding:10px 10px 10px 6px;color:#ffd9c4}
-.inc li.fund::before{content:"★";color:#ffb27a}
-.p.alt .btn{background:transparent;color:var(--ink);border:2px solid var(--vio2)}
-.guar{display:flex;gap:16px;align-items:center;max-width:820px;margin:22px auto 0;background:#15291f;border:1px solid #275a3d;border-radius:16px;padding:18px 20px}
-.guar b{font-size:30px;color:#5ee0a0;white-space:nowrap;flex:none}
-.guar span{color:#cfeedd;font-size:15px}
-@media(max-width:700px){.pgrid{grid-template-columns:1fr}}
-.hon{max-width:820px;margin:16px auto 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;font-size:15px}.hon b{display:block;margin-bottom:8px}.hon ul{margin:0;padding-left:18px;color:var(--mute);display:grid;gap:6px}
-
-</style>
-<section class="band plans" id="planos">
-  <div class="wrap">
-    <h2>Pacote Criador Sem Edição</h2>
-    <p class="lead">Sem assinatura e sem mensalidade. Você paga uma única vez e leva o Editando.ai para PC e Android, com todas as atualizações futuras e 4 bônus. Os 30 primeiros ganham ainda um bônus de fundador.</p>
-    <div class="pgrid">
-      <div class="p best">
-        <span class="rib">Acesso vitalício · pagamento único</span>
-        <h3>Editando.ai vitalício + 4 bônus</h3>
-        <div class="price">R$ 37,00<small> uma vez só</small></div>
-        <p class="sub">Você paga uma vez e nunca mais paga nada. Pix, boleto ou cartão pela Hotmart.</p>
-        <ul class="inc">
-          <li><span><b>Editando.ai vitalício</b>: app para Windows e app para Android, sem limite de vídeos, 5 estilos e Assistente de IA, com todas as atualizações futuras</span></li>
-          <li><span><b>Bônus 1: Instalação Guiada</b>: aulas passo a passo e suporte no WhatsApp até o app estar funcionando no seu PC ou celular</span></li>
-          <li><span><b>Bônus 2: 30 Roteiros de 30 Segundos</b>: roteiros prontos para gravar em 6 nichos, com gancho, desenvolvimento e chamada no final. Acabou o "não sei o que gravar"</span></li>
-          <li><span><b>Bônus 3: Caixa de Ferramentas do Criador</b>: conversor de MP4 para MP3, separador de voz e música e nota de gancho</span></li>
-          <li><span><b>Bônus 4: Edite Conversando com o Claude</b> (PC): guia para pedir o vídeo em uma mensagem e receber pronto</span></li>
-          <li class="fund"><span><b>Bônus de fundador, só para os 30 primeiros: Kit 50 Ganchos que Prendem</b>: 50 frases prontas para os 3 primeiros segundos do seu vídeo</span></li>
-        </ul>
-        <a class="btn" href="https://pay.hotmart.com/Q108895204E?off=izr85vq8">Quero o Editando.ai</a>
-      </div>
-    </div>
-    <p class="lead" style="margin-top:18px;font-size:15px">Ainda com dúvida? <a href="#teste-gratis" style="color:var(--yel);font-weight:700">Eu edito um vídeo seu de graça primeiro.</a></p>
-    <div class="guar"><b>7 dias</b><span><b style="color:#5ee0a0;font-size:15px">Garantia Primeiro Vídeo:</b> edite seu primeiro vídeo. Se ele não ficar melhor do que você faria na mão, peça o reembolso pela Hotmart em até 7 dias e receba 100% do dinheiro de volta, sem pergunta.</span></div>
-    <div class="hon"><b>Sendo direto com você</b><ul>
-      <li>Ainda não tem versão para iPhone. Hoje é PC com Windows ou celular Android.</li>
-      <li>No PC, as IAs rodam no seu computador: precisa de espaço livre em disco, e em PC mais simples a edição demora um pouco mais.</li>
-      <li>O app de Android é instalado pelo arquivo APK, fora da Play Store. O Android mostra um aviso, como faz com qualquer app de fora da loja, e o Bônus 1 te guia passo a passo.</li>
-    </ul></div>
-  </div>
-</section>
-
-
-<style>
-.faq{background:var(--bg2)}
-.faq .wrap{max-width:820px}
-details{border-bottom:1px solid var(--line);padding:18px 0}
-summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center}
-summary::after{content:"+";font-size:26px;color:var(--vio2);flex:none}
-details[open] summary::after{content:"−"}
-details p{color:var(--mute);margin-top:8px}
-</style>
-<section class="band faq">
-  <div class="wrap">
-    <h2>Perguntas frequentes</h2>
-    <div style="margin-top:20px">
-      <details><summary>Funciona no celular?</summary><p>Funciona no Android! Você instala o app (APK) que fica na área de membros, entra com o e-mail da compra, escolhe o vídeo da galeria e exporta ele pronto. Por enquanto não tem versão para iPhone.</p></details>
-      <details><summary>Instalar APK é seguro?</summary><p>O APK é o próprio Editando.ai, entregue só na área de membros da Hotmart para quem comprou. O aviso que o Android mostra aparece para qualquer app instalado fora da Play Store. Se travar em algum passo, o suporte no WhatsApp te ajuda.</p></details>
-      <details><summary>Preciso de um PC muito forte?</summary><p>Não precisa de PC gamer, mas precisa de espaço livre em disco: as IAs do app rodam no seu próprio computador. Em PC mais simples, a edição só demora um pouco mais. E se não tiver PC, é só usar o app para Android.</p></details>
-      <details><summary>Como eu recebo o acesso depois de comprar?</summary><p>Na hora, pela área de membros da Hotmart: lá tem o instalador do app de PC, o APK para Android e as aulas. Você entra com o mesmo e-mail da compra.</p></details>
-      <details><summary>Preciso ter o Claude para usar?</summary><p>Não. O app edita sozinho. O Claude é um extra: se você tiver uma conta, conecta com um clique e passa a pedir as edições por mensagem.</p></details>
-      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia pela Hotmart: pede o reembolso e recebe o dinheiro de volta. E não existe mensalidade para cancelar, você paga uma vez só.</p></details>
-      <details><summary>Vou ter que pagar de novo depois?</summary><p>Não. O pagamento é único: você paga uma vez e usa para sempre, com as atualizações incluídas. Não tem cobrança mensal nem anual.</p></details>
-      <details><summary>Tem suporte?</summary><p>Tem, pelo WhatsApp e por e-mail (editando.ai.00@gmail.com).</p></details>
-    </div>
-  </div>
-</section>
-
-<style>
-.end{text-align:center;background:radial-gradient(ellipse 60% 80% at 50% 100%,#2b1a6b 0%,transparent 70%)}
-.end .lead{margin:16px auto 28px}
-.end .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.wa{background:transparent;color:var(--ink);border:2px solid #3b3366}
-.foot{text-align:center;color:var(--mute);font-size:14px;padding:28px 18px 40px}
-</style>
-<section class="band end">
-  <div class="wrap">
-    <h2>Seu próximo vídeo pode sair pronto hoje</h2>
-    <p class="lead">Grave, mande para o Editando.ai pelo PC ou pelo celular, e poste.</p>
-    <div class="row">
-      <a class="btn" href="#planos">Quero o Editando.ai</a>
-      <a class="btn wa" href="https://wa.me/5561993985303">Tirar dúvida no WhatsApp</a>
-    </div>
-  </div>
-</section>
-<footer class="foot">Editando.ai · Suporte: editando.ai.00@gmail.com · WhatsApp (61) 99398-5303</footer>
-<script>document.querySelectorAll("video").forEach(function(v){v.muted=true;v.addEventListener("volumechange",function(){if(!v.muted)v.muted=true;});});
-/* Some a seção de antes/depois enquanto antes.mp4 e depois.mp4 não estiverem na pasta */
-(function(){var s=document.getElementById("antes-depois");if(!s)return;function esconde(){s.style.display="none";}s.querySelectorAll("video").forEach(function(v){if(v.error||v.networkState===3)esconde();v.addEventListener("error",esconde);});})();</script>
 </body>
 </html>
