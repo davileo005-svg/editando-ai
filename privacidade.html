@@ -20,6 +20,7 @@ h1{font-size:clamp(32px,5vw,46px);line-height:1.1;margin:8px 0 10px;font-weight:
 .data{color:var(--mute);font-size:15px;margin:0 0 28px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:22px 0}
 .card b.t{color:var(--yel)}
+h3{font-size:18px;margin:26px 0 6px}
 h2{font-size:22px;margin:38px 0 8px;font-weight:800}
 p,li{color:#ddd6f5}
 ul,ol{padding-left:22px}
@@ -44,14 +45,15 @@ button:disabled{opacity:.5;cursor:default}
 <main>
 
   <h1>Política de privacidade</h1>
-  <p class="data">Atualizada em 19 de dezembro de 2026. Vale para o app Editando.ai para Android.</p>
+  <p class="data">Atualizada em 22 de dezembro de 2026. Vale para o app Editando.ai para Android.</p>
 
   <div class="card">
     <b class="t">O resumo, em poucas linhas:</b>
     <ul>
       <li>Seus vídeos são editados <strong>no seu próprio celular</strong>. Nós não recebemos, não vemos e não guardamos os seus vídeos nem a sua fala.</li>
       <li>Para a sua conta, guardamos só: e-mail, nome, WhatsApp (se você criar a conta com e-mail) e a forma de login (e-mail ou Google).</li>
-      <li>O app não tem anúncios nem rastreadores, e nós não vendemos os seus dados.</li>
+      <li>O app não tem anúncios nem rastreadores de publicidade, e nós não vendemos os seus dados.</li>
+      <li>Uma ferramenta do Google usada pelo app (ML Kit) coleta <strong>dados técnicos de funcionamento</strong>, como o modelo do celular e códigos de erro. Ela não envia os seus vídeos. <a href="#mlkit">Veja o que é coletado</a>.</li>
       <li>Você pode excluir a sua conta a qualquer momento, dentro do app ou <a href="excluir-conta.html">nesta página</a>.</li>
     </ul>
   </div>
@@ -60,8 +62,9 @@ button:disabled{opacity:.5;cursor:default}
   <p>O Editando.ai é oferecido por Thiago de Castro, que é o controlador dos dados pessoais descritos aqui. Contato para qualquer assunto de privacidade: <a href="mailto:editando.ai.00@gmail.com">editando.ai.00@gmail.com</a> ou WhatsApp (61) 99398-5303.</p>
 
   <h2>2. O que fica só no seu celular</h2>
-  <p>Os vídeos, fotos e áudios que você escolhe, a transcrição da fala, as legendas, os cortes, as figurinhas e os vídeos prontos são processados no seu próprio celular. As inteligências artificiais de legenda, de separação de voz e de detecção de rosto rodam dentro do app. Nada disso é enviado para nós.</p>
+  <p>Os vídeos, fotos e áudios que você escolhe, a transcrição da fala, as legendas, os cortes, as figurinhas e os vídeos prontos são processados no seu próprio celular. As inteligências artificiais de legenda, de separação de voz e de detecção de rosto e de texto rodam dentro do app. Nada disso é enviado para nós.</p>
   <p>O app também guarda no celular a sua sessão de login (para não pedir a senha toda vez), as suas preferências e a lista dos vídeos que você exportou. Ao sair da conta ou desinstalar o app, a sessão sai do aparelho.</p>
+  <p>O app pergunta a sua idade uma vez, só para saber se você pode usar. O número que você digita não é guardado nem enviado: fica no celular apenas a resposta "pode usar" ou "não pode usar".</p>
 
   <h2>3. Dados que recebemos e por quê</h2>
   <table>
@@ -75,12 +78,23 @@ button:disabled{opacity:.5;cursor:default}
     </tbody>
   </table>
 
+  <h3 id="mlkit">Dados técnicos coletados pelo ML Kit, do Google</h3>
+  <p>Para encontrar rostos e ler textos no vídeo, o app usa o ML Kit, do Google. A análise da imagem acontece no seu celular. Para diagnóstico e análise de uso da ferramenta, o ML Kit envia ao Google, com conexão criptografada:</p>
+  <ul>
+    <li>informações do aparelho, como fabricante, modelo e versão do Android;</li>
+    <li>nome e versão do app;</li>
+    <li>um identificador da instalação do app, que não diz quem você é;</li>
+    <li>informações de desempenho e de uso da ferramenta, como tempo de resposta, formato e resolução da imagem, tipo de evento e códigos de erro.</li>
+  </ul>
+  <p>Nós não recebemos esses dados e não os ligamos à sua conta. Base legal: legítimo interesse, para o recurso funcionar bem. Veja a <a href="https://policies.google.com/privacy?hl=pt-BR">Política de Privacidade do Google</a> e a <a href="https://developers.google.com/ml-kit/android-data-disclosure">lista do ML Kit</a>.</p>
+
   <h2>4. Com quem compartilhamos</h2>
   <ul>
     <li><strong>Supabase</strong>: guarda as contas (login e o seu perfil) em servidores na nuvem, com acesso protegido.</li>
-    <li><strong>Google</strong>: só se você escolher "Continuar com Google", para confirmar a sua conta.</li>
+    <li><strong>Google</strong>: para confirmar a sua conta, se você escolher "Continuar com Google", e os dados técnicos do ML Kit descritos acima.</li>
     <li>Para funcionar, o app baixa arquivos públicos (modelo de reconhecimento de voz no Hugging Face, fontes no jsDelivr e músicas no GitHub). Esses sites veem o endereço de internet do seu aparelho, como em qualquer download, mas não recebem dados da sua conta.</li>
   </ul>
+  <p>Esses serviços podem guardar dados em servidores fora do Brasil.</p>
   <p>Não vendemos, não alugamos e não usamos os seus dados para publicidade.</p>
 
   <h2>5. Permissões do app</h2>
@@ -99,8 +113,8 @@ button:disabled{opacity:.5;cursor:default}
   <h2>8. Segurança</h2>
   <p>Toda a comunicação do app usa conexão criptografada (HTTPS). O acesso aos dados das contas é protegido por regras que deixam cada pessoa ver só os próprios dados.</p>
 
-  <h2>9. Crianças</h2>
-  <p>O Editando.ai não é feito para menores de 13 anos e não coleta dados de crianças de propósito. Se você acha que uma criança criou uma conta, fale com a gente que apagamos.</p>
+  <h2>9. Crianças e adolescentes</h2>
+  <p>O Editando.ai é para quem tem 13 anos ou mais. A partir da versão 1.0.1, o app pergunta a idade antes de criar a conta e não deixa menores de 13 anos continuarem. De 13 a 17 anos, pedimos que o responsável leia os Termos e esta política e concorde. Não coletamos dados de crianças de propósito. Se você acha que uma criança criou uma conta, fale com a gente que apagamos.</p>
 
   <h2>10. Mudanças</h2>
   <p>Se esta política mudar, a data no topo é atualizada e, se a mudança for importante, avisamos no app.</p>
